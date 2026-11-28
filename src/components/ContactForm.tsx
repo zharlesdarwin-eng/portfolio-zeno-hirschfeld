@@ -1,17 +1,20 @@
 /**
  * @file ContactForm.tsx
- * @description Interactief contactformulier met client-side validatie, laadstatus en succesfeedback.
+ * @description Interactief contactformulier met actieve POST API-integratie naar `/api/contact`,
+ *              client-side validatie, live laadindicator en directe feedback via het Toast-systeem.
  * 
  * @layer Components / Contact
- * @architecture Client Component ("use client") met form-state en simulatie van verzending.
+ * @architecture Client Component ("use client") gekoppeld aan de backend Route Handler.
  */
 
 "use client";
 
 import React, { useState } from "react";
 import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import { useToast } from "@/components/Toast";
 
 export default function ContactForm() {
+  const { showToast } = useToast();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -31,19 +34,18 @@ export default function ContactForm() {
   };
 
   /**
-   * Valideert invoer en verwerkt de indiening
+   * Valideert invoer en verzendt het bericht via de `/api/contact` route handler
    */
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Validatie op verplichte velden
+    // 1. Client-side validatie
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       setStatus("error");
       setErrorMessage("Vul alsjeblieft alle verplichte velden (naam, e-mail en bericht) in.");
       return;
     }
 
-    // E-mailadres syntaxis controle
     if (!/\S+@\S+\.\S+/.test(formData.email)) {
       setStatus("error");
       setErrorMessage("Vul een geldig e-mailadres in.");
@@ -51,12 +53,33 @@ export default function ContactForm() {
     }
 
     setStatus("submitting");
+    setErrorMessage("");
 
-    // Simulatie van netwerkverzoek
-    setTimeout(() => {
+    try {
+      // 2. Daadwerkelijke netwerkoproep naar de server API
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        throw new Error(data.error || "Verzenden mislukt. Probeer het opnieuw.");
+      }
+
       setStatus("success");
       setFormData({ name: "", email: "", subject: "", message: "" });
-    }, 1000);
+      showToast("Bericht succesvol verzonden!", "success");
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Er ging iets mis bij het verzenden.";
+      setStatus("error");
+      setErrorMessage(msg);
+      showToast("Verzenden mislukt. Probeer het opnieuw.", "info");
+    }
   };
 
   return (

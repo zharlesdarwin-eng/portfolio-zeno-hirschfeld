@@ -1,11 +1,10 @@
 /**
  * @file SidebarNav.tsx
- * @description Hoofdnavigatiecomponent die zowel de persistente desktop-zijbalk als de
- *              mobiele header en het fullscreen uitklapmenu verzorgt.
+ * @description Hoofdnavigatiecomponent voor desktop (vaste zijbalk) en mobiel (header + menu),
+ *              inclusief quick-copy e-mail en koppeling naar de cookie-instellingen.
  * 
  * @layer Components / Navigation
- * @architecture Client Component ("use client") vanwege active route matching via `usePathname()`,
- *              interactieve mobiele menustate, en 1-klik klembord-notificaties via `useToast()`.
+ * @architecture Client Component ("use client").
  */
 
 "use client";
@@ -14,7 +13,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X, ChevronRight, Mail } from "lucide-react";
+import { Menu, X, ChevronRight, Mail, Cookie } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useToast } from "@/components/Toast";
 
@@ -22,9 +21,6 @@ import { useToast } from "@/components/Toast";
    1. INLINE HELPER COMPONENTS
    ========================================================================== */
 
-/**
- * SVG-icoon voor LinkedIn (aangezien lucide-react geen native Linkedin-export heeft).
- */
 function LinkedinIcon({ className }: { className?: string }) {
   return (
     <svg
@@ -48,10 +44,6 @@ export default function SidebarNav() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { showToast } = useToast();
 
-  /**
-   * Snelle e-mailkopieeractie voor de footericonen.
-   * Voorkomt dat bezoekers onbedoeld een zware e-mailclient opstarten.
-   */
   const handleCopyEmail = (e: React.MouseEvent) => {
     e.preventDefault();
     navigator.clipboard.writeText("z.g.s.hirschfeld@gmail.com").then(
@@ -59,24 +51,24 @@ export default function SidebarNav() {
         showToast("E-mailadres gekopieerd naar klembord!", "success");
       },
       () => {
-        // Fallback: open mailto link indien klemborden niet toegestaan zijn
         window.location.href = "mailto:z.g.s.hirschfeld@gmail.com";
       }
     );
   };
 
   /**
-   * Menustructuur van de website
+   * Triggert heropening van de cookie-instellingen modal
    */
+  const handleOpenCookieSettings = () => {
+    window.dispatchEvent(new Event("open-cookie-settings"));
+  };
+
   const navItems = [
     { label: "Portfolio", href: "/" },
     { label: "Over Mij", href: "/over-mij" },
     { label: "Contact", href: "/contact" },
   ];
 
-  /**
-   * Bepaalt of een menuknop actief is op basis van het huidige URL-pad.
-   */
   const isActive = (href: string) => {
     if (href === "/" && pathname === "/") return true;
     if (href !== "/" && pathname.startsWith(href)) return true;
@@ -85,21 +77,17 @@ export default function SidebarNav() {
 
   return (
     <>
-      {/* ====================================================================
-          DESKTOP SIDEBAR (>= 850px / md)
-          Vaste linker navigatiebalk over de volledige schermhoogte (100dvh).
-          ==================================================================== */}
+      {/* DESKTOP SIDEBAR (>= 850px) */}
       <aside
         className="hidden md:flex fixed top-0 left-0 h-[100dvh] w-[20vw] min-w-[220px] max-w-[300px] flex-col justify-between items-center bg-white dark:bg-[#11161d] border-r border-[#D3DCE1] dark:border-slate-800/80 z-40 px-4 py-8 shadow-sm transition-colors duration-300"
         aria-label="Hoofdnavigatie"
       >
-        {/* Bovenste sectie: Dark/Light switch, Logo en Beschikbaarheidsstatus */}
+        {/* Top Section */}
         <div className="w-full flex flex-col items-center">
           <div className="w-full flex justify-end px-2 mb-2">
             <ThemeToggle />
           </div>
 
-          {/* Logo met automatische donkere-modus inversie */}
           <Link
             href="/"
             className="group flex justify-center items-center transition-transform duration-300 hover:scale-105"
@@ -116,7 +104,6 @@ export default function SidebarNav() {
             </div>
           </Link>
 
-          {/* Beschikbaarheidstatus met pulserende radar-indicator */}
           <div className="mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 dark:bg-emerald-500/15 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 text-xs font-semibold">
             <span className="relative flex h-2.5 w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -126,7 +113,7 @@ export default function SidebarNav() {
           </div>
         </div>
 
-        {/* Midden: Hoofdmenu links */}
+        {/* Menu Items */}
         <nav className="w-full flex-1 flex flex-col justify-center items-center my-4">
           <ul className="w-full space-y-3">
             {navItems.map((item) => {
@@ -149,9 +136,9 @@ export default function SidebarNav() {
           </ul>
         </nav>
 
-        {/* Onderste sectie: Socials, Quick-Copy e-mail en Copyright */}
+        {/* Footer with Socials, Copyright and Cookie Settings link */}
         <div className="w-full pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-col items-center">
-          <div className="flex justify-center items-center gap-4 mb-4">
+          <div className="flex justify-center items-center gap-4 mb-3">
             <a
               href="https://www.linkedin.com/in/zenohirschfeld/"
               target="_blank"
@@ -171,16 +158,21 @@ export default function SidebarNav() {
               <Mail className="w-5 h-5" />
             </button>
           </div>
-          <div className="text-center text-xs text-slate-400 dark:text-slate-500">
-            <span>© {new Date().getFullYear()} Zeno Hirschfeld</span>
+          <div className="text-center text-xs text-slate-400 dark:text-slate-500 space-y-1">
+            <div>© {new Date().getFullYear()} Zeno Hirschfeld</div>
+            <button
+              type="button"
+              onClick={handleOpenCookieSettings}
+              className="inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-[#287094] dark:hover:text-cyan-400 transition-colors"
+            >
+              <Cookie className="w-3 h-3" />
+              <span>Cookie-voorkeuren</span>
+            </button>
           </div>
         </div>
       </aside>
 
-      {/* ====================================================================
-          MOBIELE TOP BAR (< 850px / md)
-          Kompakte, wazige header met logo, beschikbaarheid, thema-toggle en hamburgerknop.
-          ==================================================================== */}
+      {/* MOBILE TOP BAR (< 850px) */}
       <header className="md:hidden fixed top-0 left-0 w-full h-[75px] bg-white/90 dark:bg-[#11161d]/90 backdrop-blur-md border-b border-[#D3DCE1] dark:border-slate-800 z-50 flex items-center justify-between px-5 shadow-sm transition-colors duration-300">
         <div className="flex items-center gap-3">
           <Link href="/" className="relative w-12 h-12 dark:brightness-0 dark:invert transition-all" aria-label="Home">
@@ -214,9 +206,7 @@ export default function SidebarNav() {
         </div>
       </header>
 
-      {/* ====================================================================
-          MOBIELE VOLLEDIG SCHERM OVERLAY (Menu open)
-          ==================================================================== */}
+      {/* MOBILE DROPDOWN MENU */}
       {mobileMenuOpen && (
         <div className="md:hidden fixed top-[75px] left-0 w-full h-[calc(100dvh-75px)] bg-[#f6f6f6] dark:bg-[#0c1015] z-40 flex flex-col justify-between border-t border-[#D3DCE1] dark:border-slate-800 shadow-2xl animate-in slide-in-from-top-4 duration-200">
           <nav className="p-4">
@@ -245,7 +235,7 @@ export default function SidebarNav() {
             </ul>
           </nav>
 
-          {/* Mobiele Footer */}
+          {/* Mobile Footer */}
           <div className="p-6 border-t border-[#D3DCE1] dark:border-slate-800 bg-white dark:bg-[#11161d] flex flex-col items-center">
             <div className="flex justify-center items-center gap-8 mb-3">
               <a
@@ -266,9 +256,20 @@ export default function SidebarNav() {
                 <Mail className="w-7 h-7" />
               </button>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mb-1">
               © {new Date().getFullYear()} Zeno Hirschfeld
             </p>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                handleOpenCookieSettings();
+              }}
+              className="inline-flex items-center gap-1 text-xs text-[#287094] dark:text-cyan-400 hover:underline"
+            >
+              <Cookie className="w-3.5 h-3.5" />
+              <span>Cookie-instellingen wijzigen</span>
+            </button>
           </div>
         </div>
       )}

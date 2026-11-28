@@ -1,10 +1,10 @@
 /**
  * @file layout.tsx
- * @description Root layout component voor de Next.js App Router applicatie met complete SEO-metadata
- *              en Schema.org Person & WebSite JSON-LD gestructureerde data.
+ * @description Root layout component voor de Next.js App Router applicatie met complete SEO-metadata,
+ *              Schema.org JSON-LD, Cookie Consent module en Vercel Web Analytics.
  * 
  * @layer Application Shell / Layout
- * @architecture Server Component. Wrapt alle pagina's met fonts, theming, toast context en SEO tags.
+ * @architecture Server Component.
  */
 
 import type { Metadata } from "next";
@@ -13,12 +13,11 @@ import SidebarNav from "@/components/SidebarNav";
 import WaveBackground from "@/components/WaveBackground";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { ToastProvider } from "@/components/Toast";
+import CookieConsent from "@/components/CookieConsent";
+import AnalyticsWrapper from "@/components/AnalyticsWrapper";
 
 const SITE_URL = "https://portfolio-zeno-hirschfeld.vercel.app";
 
-/**
- * Globale SEO, OpenGraph en Twitter metadata voor de gehele website.
- */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -81,10 +80,6 @@ export const metadata: Metadata = {
   },
 };
 
-/**
- * Gestructureerde data (Schema.org) voor Zeno Hirschfeld en de website.
- * Cruciaal voor entiteitsherkenning door Google Knowledge Graph en AI-modellen (ChatGPT, Perplexity).
- */
 const personAndWebSiteSchema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -140,13 +135,10 @@ export default function RootLayout({
   return (
     <html lang="nl" suppressHydrationWarning>
       <head>
-        {/* Gestructureerde data voor zoekmachines en AI engines */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personAndWebSiteSchema) }}
         />
-
-        {/* Preconnect naar Google Fonts voor optimale font-laadtijden */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -164,6 +156,12 @@ export default function RootLayout({
             </main>
 
             <WaveBackground />
+
+            {/* Cookie Acceptatie Banner & Privacyvoorkeuren */}
+            <CookieConsent />
+
+            {/* Vercel Web Analytics & Speed Insights (alleen actief na acceptatie) */}
+            <AnalyticsWrapper />
           </ToastProvider>
         </ThemeProvider>
       </body>
