@@ -89,7 +89,7 @@ export default function OverMijPage() {
       tags: ["Next.js", "React + Vite", "TypeScript", "Tailwind CSS", "Prisma", "Supabase", "Firebase", "PostgreSQL", "Gemini", "Claude", "n8n", "Docker"],
     },
     {
-      period: "mrt. 2022 – Heden · 4 jr 9 mnd",
+      period: "mrt. 2020 – mrt. 2024",
       title: "Front-endontwikkelaar",
       organization: "PixelPerfect · Parttime",
       location: "Den Haag",
@@ -99,7 +99,7 @@ export default function OverMijPage() {
       tags: ["HTML", "SCSS", "JavaScript", "C#", "Umbraco", "Figma", "Azure DevOps", "Teamwork"],
     },
     {
-      period: "2020 – 2022",
+      period: "2018 – 2020",
       title: "Traineeship Front-end Development",
       organization: "PixelPerfect",
       location: "Opleiding",
