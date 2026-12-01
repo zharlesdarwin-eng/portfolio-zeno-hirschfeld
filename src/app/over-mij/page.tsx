@@ -150,10 +150,10 @@ export default function OverMijPage() {
     { name: "HTML5 & Semantic Markup", level: 5, percentage: 100, class: "bg-[#8BA0A0] dark:bg-cyan-500" },
     { name: "CSS3 / SCSS / Tailwind CSS", level: 5, percentage: 100, class: "bg-[#8BA0A0] dark:bg-cyan-500" },
     { name: "JavaScript / TypeScript", level: 4, percentage: 80, class: "bg-[#96A9A9] dark:bg-cyan-600" },
-    { name: "React / Next.js", level: 4, percentage: 80, class: "bg-[#96A9A9] dark:bg-cyan-600" },
+    { name: "React / Next.js", level: 3, percentage: 60, class: "bg-[#A0B1B1] dark:bg-cyan-700" },
     { name: "Agentische AI-ontwikkeling", level: 4, percentage: 80, class: "bg-[#96A9A9] dark:bg-cyan-600" },
-    { name: "Prisma ORM & PostgreSQL", level: 4, percentage: 80, class: "bg-[#96A9A9] dark:bg-cyan-600" },
-    { name: "UI/UX Design & Prototyping (Figma)", level: 4, percentage: 80, class: "bg-[#96A9A9] dark:bg-cyan-600" },
+    { name: "Prisma ORM & PostgreSQL", level: 2, percentage: 40, class: "bg-[#A0B1B1] dark:bg-cyan-700" },
+    { name: "UI/UX Design & Prototyping (Figma)", level: 3, percentage: 60, class: "bg-[#A0B1B1] dark:bg-cyan-700" },
     { name: "Software Project Management & Azure DevOps", level: 4, percentage: 80, class: "bg-[#A0B1B1] dark:bg-cyan-700" },
   ];
 
