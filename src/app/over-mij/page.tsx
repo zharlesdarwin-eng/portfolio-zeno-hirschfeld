@@ -20,6 +20,7 @@ import {
   Palette,
 } from "lucide-react";
 import SkillBars from "@/components/SkillBars";
+import PrintCvButton from "@/components/PrintCvButton";
 
 const SITE_URL = "https://portfolio-zeno-hirschfeld.vercel.app";
 
@@ -50,45 +51,144 @@ const profilePageSchema = {
       addressLocality: "Den Haag",
       addressCountry: "NL",
     },
-    knowsAbout: [
+  knowsAbout: [
       "Next.js",
       "React",
       "TypeScript",
       "Tailwind CSS",
+      "Prisma ORM",
+      "PostgreSQL",
+      "Agentische AI-ontwikkeling",
       "UI/UX Design",
-      "HTML5",
-      "CSS3",
-      "REST APIs",
-      "Backoffice Architectuur",
+      "Azure DevOps",
+      "Software Project Management",
     ],
   },
 };
 
+interface TimelineItem {
+  period: string;
+  title: string;
+  organization: string;
+  location?: string;
+  description: string;
+  type: "ervaring" | "opleiding";
+  tags?: string[];
+}
+
 export default function OverMijPage() {
+  const timeline: TimelineItem[] = [
+    {
+      period: "2024 – Heden",
+      title: "Zelfstandig Fullstack & AI Developer",
+      organization: "Zelfstandig / Eigen Projecten",
+      location: "Den Haag",
+      description:
+        "Voor mezelf bezig met het ontwikkelen van fullstack webapplicaties en andere AI-ontwikkelingen, zoals AI-automatisering. Mijn kennis uitgebreid door aan de slag te gaan met verschillende AI-modellen en IDE's.",
+      type: "ervaring",
+      tags: ["Next.js", "React + Vite", "TypeScript", "Tailwind CSS", "Prisma", "Supabase", "Firebase", "PostgreSQL", "Gemini", "Claude", "n8n", "Docker"],
+    },
+    {
+      period: "mrt. 2022 – Heden · 4 jr 9 mnd",
+      title: "Front-endontwikkelaar",
+      organization: "PixelPerfect · Parttime",
+      location: "Den Haag",
+      description:
+        "Ontwerpen en realiseren van gebruiksvriendelijke en geavanceerde gebruikersinterfaces met HTML, SCSS, JavaScript, C#, Umbraco en Figma.",
+      type: "ervaring",
+      tags: ["HTML", "SCSS", "JavaScript", "C#", "Umbraco", "Figma", "Azure DevOps", "Teamwork"],
+    },
+    {
+      period: "2020 – 2022",
+      title: "Traineeship Front-end Development",
+      organization: "PixelPerfect",
+      location: "Opleiding",
+      description:
+        "Vanaf scratch front-end code leren opbouwen met HTML, CSS en JavaScript. Hier het fundament gelegd voor het schrijven, onderhouden en schaalbaar maken van code, component-based development, responsiveness, testen en klantinteracties via documentatie en trainingen.",
+      type: "opleiding",
+      tags: ["HTML", "CSS", "JavaScript", "Component-based development", "Responsiveness", "Testen"],
+    },
+    {
+      period: "jan. 2013 – aug. 2016",
+      title: "Freelance — Zelfstandig Eigenaar",
+      organization: "Infinity Marketing",
+      location: "Nederland",
+      description:
+        "Zelfstandig ondernemer verantwoordelijk voor klantprojecten, digitale strategie en projectmanagement.",
+      type: "ervaring",
+      tags: ["Projectmanagement"],
+    },
+    {
+      period: "2016 – 2018",
+      title: "HBO ICT",
+      organization: "De Haagse Hogeschool",
+      location: "Den Haag",
+      description:
+        "Hogere beroepsopleiding Informatie- en Communicatietechnologie met focus op softwareontwikkeling en digitale systemen.",
+      type: "opleiding",
+    },
+    {
+      period: "okt. 2012 – aug. 2015",
+      title: "Restaurantmanager",
+      organization: "Natuurlijk015",
+      location: "Zuid-Holland, Nederland",
+      description:
+        "Verantwoordelijk voor algemene leiding, samenwerking binnen het team en de organisatie en aansturing van evenementen.",
+      type: "ervaring",
+      tags: ["Teamwork", "Evenementmanagement"],
+    },
+    {
+      period: "2002 – 2009",
+      title: "VWO",
+      organization: "Voorbereidend Wetenschappelijk Onderwijs",
+      description: "",
+      type: "opleiding",
+    },
+  ];
+
   const skills = [
     { name: "HTML5 & Semantic Markup", level: 5, percentage: 100, class: "bg-[#8BA0A0] dark:bg-cyan-500" },
     { name: "CSS3 / SCSS / Tailwind CSS", level: 5, percentage: 100, class: "bg-[#8BA0A0] dark:bg-cyan-500" },
     { name: "JavaScript / TypeScript", level: 4, percentage: 80, class: "bg-[#96A9A9] dark:bg-cyan-600" },
     { name: "React / Next.js", level: 4, percentage: 80, class: "bg-[#96A9A9] dark:bg-cyan-600" },
+    { name: "Agentische AI-ontwikkeling", level: 4, percentage: 80, class: "bg-[#96A9A9] dark:bg-cyan-600" },
+    { name: "Prisma ORM & PostgreSQL", level: 4, percentage: 80, class: "bg-[#96A9A9] dark:bg-cyan-600" },
     { name: "UI/UX Design & Prototyping (Figma)", level: 4, percentage: 80, class: "bg-[#96A9A9] dark:bg-cyan-600" },
-    { name: "Responsive & Mobile-First Development", level: 5, percentage: 100, class: "bg-[#8BA0A0] dark:bg-cyan-500" },
-    { name: "Backoffice & Portaal Architectuur", level: 4, percentage: 80, class: "bg-[#96A9A9] dark:bg-cyan-600" },
-    { name: "REST APIs & Data Integration", level: 3, percentage: 60, class: "bg-[#A0B1B1] dark:bg-cyan-700" },
+    { name: "Software Project Management & Azure DevOps", level: 4, percentage: 80, class: "bg-[#A0B1B1] dark:bg-cyan-700" },
   ];
 
   const tools = [
-    "Next.js 15",
+    "Next.js",
     "React",
+    "React + Vite",
     "TypeScript",
     "Tailwind CSS",
+    "HTML",
+    "SCSS / SASS",
+    "JavaScript",
+    "C#",
+    "Umbraco",
+    "Prisma",
+    "Supabase",
+    "Firebase",
+    "PostgreSQL",
+    "Gemini",
+    "Claude",
+    "n8n",
+    "Docker",
+    "Agentische AI-ontwikkeling",
+    "Azure DevOps",
     "Figma",
     "Git & GitHub",
     "Node.js",
     "REST APIs",
-    "SCSS / SASS",
-    "SVG Animatie",
-    "Responsive Design",
-    "Clean Code",
+    "Component-based development",
+    "Responsiveness",
+    "Testen",
+    "Teamwork",
+    "Projectmanagement",
+    "Evenementmanagement",
+    "Software Project Management",
   ];
 
   return (
@@ -116,94 +216,207 @@ export default function OverMijPage() {
             <Laptop className="w-16 h-16" />
           </div>
           <div className="flex-1 text-center md:text-left space-y-4">
-            <h2 className="text-2xl sm:text-3xl font-bold font-heading text-[#287094] dark:text-cyan-400">
-              Zeno Hirschfeld
-            </h2>
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold font-heading text-[#287094] dark:text-cyan-400">
+                Zeno Hirschfeld
+              </h2>
+              <p className="text-sm sm:text-base font-medium text-[#23617F] dark:text-cyan-300/90 mt-1">
+                Front-endontwikkelaar bij PixelPerfect · Agentische AI-ontwikkeling · Prisma ORM · Tailwind CSS
+              </p>
+            </div>
             <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
-              Als ontwikkelaar en ontwerper combineer ik een scherp oog voor esthetiek met gestructureerde, schaalbare frontend code. Mijn ervaring strekt zich uit van het realiseren van complexe backoffice systemen en verhuurdersportalen voor vastgoedondernemingen tot het ontwerpen en coderen van interactieve prototypes en CMS-platforms.
+              Als front-endontwikkelaar bij PixelPerfect werk ik al meer dan zes jaar aan het ontwerpen en realiseren van gebruiksvriendelijke en geavanceerde gebruikersinterfaces. Door mijn ervaring met Prisma ORM, Next.js en Tailwind CSS draag ik bij aan de ontwikkeling van innovatieve oplossingen die projecten naar een hoger niveau tillen.
+            </p>
+            <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+              Mijn expertise in agentische AI-ontwikkeling en mijn focus op teamwork stellen mij in staat om waardevolle bijdragen te leveren aan multidisciplinaire teams en duurzame resultaten te behalen — met als passie het creëren van responsieve, intuïtieve software.
             </p>
             <div className="flex flex-wrap gap-3 justify-center md:justify-start pt-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#287094]/10 dark:bg-cyan-500/15 text-[#287094] dark:text-cyan-300">
-                <CheckCircle className="w-3.5 h-3.5" /> Frontend Specialist
+                <CheckCircle className="w-3.5 h-3.5" /> Front-endontwikkelaar
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#287094]/10 dark:bg-cyan-500/15 text-[#287094] dark:text-cyan-300">
+                <Code className="w-3.5 h-3.5" /> Snelle full-stack MVP&apos;s
               </span>
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#8BA0A0]/20 dark:bg-slate-800 text-[#23617F] dark:text-cyan-400">
-                <Palette className="w-3.5 h-3.5" /> UI/UX Design
+                <Palette className="w-3.5 h-3.5" /> UI/UX
               </span>
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                 <Briefcase className="w-3.5 h-3.5" /> Den Haag
               </span>
+              <PrintCvButton />
             </div>
           </div>
         </div>
 
-        {/* Visuele Tijdlijn: Ervaring & Oorsprong */}
+        {/* Highlights / Kerncijfers */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="bg-white dark:bg-[#11161d] rounded-2xl p-5 border border-[#D3DCE1] dark:border-slate-800 shadow-sm text-center">
+            <div className="text-2xl sm:text-3xl font-black font-heading text-[#287094] dark:text-cyan-400">
+              6+ jaar
+            </div>
+            <div className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-1">
+              Frontend &amp; UI/UX ervaring
+            </div>
+          </div>
+          <div className="bg-white dark:bg-[#11161d] rounded-2xl p-5 border border-[#D3DCE1] dark:border-slate-800 shadow-sm text-center">
+            <div className="text-2xl sm:text-3xl font-black font-heading text-[#287094] dark:text-cyan-400">
+              8+ projecten
+            </div>
+            <div className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-1">
+              Portalen, backoffice &amp; prototypes
+            </div>
+          </div>
+          <div className="bg-white dark:bg-[#11161d] rounded-2xl p-5 border border-[#D3DCE1] dark:border-slate-800 shadow-sm text-center">
+            <div className="text-2xl sm:text-3xl font-black font-heading text-[#287094] dark:text-cyan-400">
+              Fullstack &amp; AI
+            </div>
+            <div className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-1">
+              Snelle MVP&apos;s met Next.js &amp; AI
+            </div>
+          </div>
+        </div>
+
+        {/* Visuele Tijdlijn: Ervaring & Opleiding */}
         <div>
-          <h2 className="text-2xl sm:text-3xl font-bold font-heading text-[#287094] dark:text-cyan-400 text-center mb-10">
-            Ervaring &amp; Traject
-          </h2>
+          <div className="text-center mb-12">
+            <h2 className="text-2xl sm:text-3xl font-bold font-heading text-[#287094] dark:text-cyan-400">
+              Ervaring &amp; Opleiding
+            </h2>
+            <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 mt-2">
+              Een chronologisch overzicht van mijn werkervaring en opleidingen
+            </p>
+          </div>
 
-          <div className="relative border-l-2 sm:border-l-0 md:border-l-0 border-[#D3DCE1] dark:border-slate-800 ml-4 sm:ml-0 space-y-12">
-            <div className="relative flex flex-col sm:flex-row items-start group">
-              <div className="sm:w-1/2 sm:pr-10 sm:text-right pl-8 sm:pl-0">
-                <span className="text-xs font-bold text-[#287094] dark:text-cyan-400 uppercase tracking-wider">
-                  2022 - Heden
-                </span>
-                <h3 className="text-xl font-bold font-heading text-[#3D3D3D] dark:text-white mt-1">
-                  Frontend &amp; UI Architectuur
-                </h3>
-                <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">A&amp;N Vastgoed &amp; Vaste Projecten</p>
-                <p className="text-slate-600 dark:text-slate-300 text-sm mt-2 leading-relaxed">
-                  Ontwikkeling en modernisering van vastgoedbackoffices, verhuurdersdashboards en interactieve componentenbibliotheken. Verantwoordelijk voor zowel UX-concepten in Figma als de daadwerkelijke frontend implementatie.
-                </p>
-              </div>
+          <div className="relative ml-4 sm:ml-0">
+            {/* Verticale tijdlijn-as (mobiel links, desktop midden) */}
+            <div
+              aria-hidden="true"
+              className="absolute left-0 sm:left-1/2 top-2 bottom-2 w-0.5 sm:-translate-x-1/2 bg-gradient-to-b from-[#287094] via-[#8BA0A0] to-[#D3DCE1] dark:from-cyan-500 dark:via-cyan-700 dark:to-slate-800"
+            />
 
-              <div className="absolute -left-3.5 sm:left-1/2 sm:-translate-x-1/2 w-8 h-8 rounded-full bg-[#287094] dark:bg-cyan-500 text-white flex items-center justify-center shadow-md border-4 border-white dark:border-[#0c1015] z-10">
-                <Briefcase className="w-3.5 h-3.5" />
-              </div>
+            <div className="space-y-10 sm:space-y-12">
+              {timeline.map((item, idx) => {
+                const isLeft = idx % 2 === 0;
+                const isEducation = item.type === "opleiding";
 
-              <div className="hidden sm:block sm:w-1/2 sm:pl-10" />
-            </div>
+                return (
+                  <div
+                    key={`${item.period}-${item.title}`}
+                    className="relative flex flex-col sm:flex-row items-start group"
+                  >
+                    {/* Node op de tijdlijn */}
+                    <div
+                      className={`absolute -left-4 sm:left-1/2 sm:-translate-x-1/2 top-5 w-8 h-8 rounded-full text-white flex items-center justify-center shadow-md border-4 border-white dark:border-[#0c1015] z-10 transition-transform duration-200 group-hover:scale-110 ${
+                        isEducation
+                          ? "bg-[#8BA0A0] dark:bg-cyan-700"
+                          : "bg-[#287094] dark:bg-cyan-500"
+                      }`}
+                    >
+                      {isEducation ? (
+                        <GraduationCap className="w-3.5 h-3.5" />
+                      ) : (
+                        <Briefcase className="w-3.5 h-3.5" />
+                      )}
+                    </div>
 
-            <div className="relative flex flex-col sm:flex-row items-start group">
-              <div className="hidden sm:block sm:w-1/2 sm:pr-10" />
+                    {/* Linker kolom (desktop) */}
+                    <div
+                      className={`w-full sm:w-1/2 pl-8 sm:pl-0 ${
+                        isLeft ? "sm:pr-10" : "hidden sm:block sm:pr-10"
+                      }`}
+                    >
+                      {isLeft && (
+                        <div className="bg-white dark:bg-[#11161d] rounded-2xl p-6 shadow-sm border border-[#D3DCE1] dark:border-slate-800 hover:border-[#287094]/50 dark:hover:border-cyan-500/40 transition-all sm:text-right">
+                          <div className="flex flex-wrap items-center gap-2 sm:justify-end mb-2">
+                            <span
+                              className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
+                                isEducation
+                                  ? "bg-[#8BA0A0]/20 text-[#23617F] dark:bg-cyan-950 dark:text-cyan-300"
+                                  : "bg-[#287094]/10 text-[#287094] dark:bg-cyan-500/15 dark:text-cyan-300"
+                              }`}
+                            >
+                              {isEducation ? "Opleiding" : "Ervaring"}
+                            </span>
+                            <span className="text-xs font-bold text-[#287094] dark:text-cyan-400 uppercase tracking-wider">
+                              {item.period}
+                            </span>
+                          </div>
+                          <h3 className="text-lg sm:text-xl font-bold font-heading text-[#3D3D3D] dark:text-white">
+                            {item.title}
+                          </h3>
+                          <p className="text-sm text-slate-500 dark:text-slate-400 font-medium mt-0.5">
+                            {item.organization}
+                            {item.location ? ` · ${item.location}` : ""}
+                          </p>
+                          <p className="text-slate-600 dark:text-slate-300 text-sm mt-3 leading-relaxed">
+                            {item.description}
+                          </p>
+                          {item.tags && item.tags.length > 0 && (
+                            <div className="flex flex-wrap gap-1.5 sm:justify-end mt-4">
+                              {item.tags.map((tag) => (
+                                <span
+                                  key={tag}
+                                  className="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-[#f6f6f6] dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-[#D3DCE1]/70 dark:border-slate-700"
+                                >
+                                  {tag}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
 
-              <div className="absolute -left-3.5 sm:left-1/2 sm:-translate-x-1/2 w-8 h-8 rounded-full bg-[#8BA0A0] dark:bg-cyan-600 text-white flex items-center justify-center shadow-md border-4 border-white dark:border-[#0c1015] z-10">
-                <Code className="w-3.5 h-3.5" />
-              </div>
-
-              <div className="sm:w-1/2 sm:pl-10 pl-8">
-                <span className="text-xs font-bold text-[#287094] dark:text-cyan-400 uppercase tracking-wider">
-                  2021 - 2022
-                </span>
-                <h3 className="text-xl font-bold font-heading text-[#3D3D3D] dark:text-white mt-1">
-                  Web &amp; Prototype Specialist
-                </h3>
-                <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">Diverse Opdrachtgevers (o.a. Van Bavel, JR Productions)</p>
-                <p className="text-slate-600 dark:text-slate-300 text-sm mt-2 leading-relaxed">
-                  Bouw van responsive prototypes, CMS integraties, videoportals en responsive interfaces voor juridische dienstverlening en media-productiehuizen.
-                </p>
-              </div>
-            </div>
-
-            <div className="relative flex flex-col sm:flex-row items-start group">
-              <div className="sm:w-1/2 sm:pr-10 sm:text-right pl-8 sm:pl-0">
-                <span className="text-xs font-bold text-[#287094] dark:text-cyan-400 uppercase tracking-wider">
-                  Opleiding &amp; Oorsprong
-                </span>
-                <h3 className="text-xl font-bold font-heading text-[#3D3D3D] dark:text-white mt-1">
-                  Software Development &amp; Design
-                </h3>
-                <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">Den Haag &amp; Omgeving</p>
-                <p className="text-slate-600 dark:text-slate-300 text-sm mt-2 leading-relaxed">
-                  Gespecialiseerd in moderne webstandaarden, semantische HTML5, CSS-architectuur en component-gebaseerde applicaties.
-                </p>
-              </div>
-
-              <div className="absolute -left-3.5 sm:left-1/2 sm:-translate-x-1/2 w-8 h-8 rounded-full bg-[#287094] dark:bg-cyan-500 text-white flex items-center justify-center shadow-md border-4 border-white dark:border-[#0c1015] z-10">
-                <GraduationCap className="w-3.5 h-3.5" />
-              </div>
-
-              <div className="hidden sm:block sm:w-1/2 sm:pl-10" />
+                    {/* Rechter kolom (desktop) */}
+                    <div
+                      className={`w-full sm:w-1/2 pl-8 sm:pl-10 ${
+                        !isLeft ? "" : "hidden sm:block"
+                      }`}
+                    >
+                      {!isLeft && (
+                        <div className="bg-white dark:bg-[#11161d] rounded-2xl p-6 shadow-sm border border-[#D3DCE1] dark:border-slate-800 hover:border-[#287094]/50 dark:hover:border-cyan-500/40 transition-all">
+                          <div className="flex flex-wrap items-center gap-2 mb-2">
+                            <span
+                              className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
+                                isEducation
+                                  ? "bg-[#8BA0A0]/20 text-[#23617F] dark:bg-cyan-950 dark:text-cyan-300"
+                                  : "bg-[#287094]/10 text-[#287094] dark:bg-cyan-500/15 dark:text-cyan-300"
+                              }`}
+                            >
+                              {isEducation ? "Opleiding" : "Ervaring"}
+                            </span>
+                            <span className="text-xs font-bold text-[#287094] dark:text-cyan-400 uppercase tracking-wider">
+                              {item.period}
+                            </span>
+                          </div>
+                          <h3 className="text-lg sm:text-xl font-bold font-heading text-[#3D3D3D] dark:text-white">
+                            {item.title}
+                          </h3>
+                          <p className="text-sm text-slate-500 dark:text-slate-400 font-medium mt-0.5">
+                            {item.organization}
+                            {item.location ? ` · ${item.location}` : ""}
+                          </p>
+                          <p className="text-slate-600 dark:text-slate-300 text-sm mt-3 leading-relaxed">
+                            {item.description}
+                          </p>
+                          {item.tags && item.tags.length > 0 && (
+                            <div className="flex flex-wrap gap-1.5 mt-4">
+                              {item.tags.map((tag) => (
+                                <span
+                                  key={tag}
+                                  className="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-[#f6f6f6] dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-[#D3DCE1]/70 dark:border-slate-700"
+                                >
+                                  {tag}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>

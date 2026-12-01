@@ -75,4 +75,13 @@ export interface Project {
    * Optionele externe URL naar de live website of het interactieve prototype.
    */
   link?: string;
+
+  /**
+   * Optionele case study structuur voor verdieping op de projectdetailpagina.
+   */
+  caseStudy?: {
+    challenge: string;
+    approach: string;
+    result: string;
+  };
 }

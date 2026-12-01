@@ -6,7 +6,7 @@
  * @architecture Next.js Route Handler (POST).
  * 
  * @email_integration
- *  - Ondersteunt directe e-mailverzending via de Resend API (https://resend.com) naar `z.g.s.hirschfeld@gmail.com`.
+ *  - Ondersteunt directe e-mailverzending via de Resend API (https://resend.com) naar `z.g.s.hirschfeld@outlook.com`.
  *  - Geen extra npm-afhankelijkheden nodig (gebruikt native fetch).
  *  - Zodra `RESEND_API_KEY` in Vercel Environment Variables staat, worden e-mails direct bezorgd.
  *  - Indien de key ontbreekt (bijv. in lokale ontwikkelmodus), wordt het bericht netjes gelogd
@@ -48,7 +48,7 @@ export async function POST(request: Request) {
     const cleanMessage = message.trim();
 
     const apiKey = process.env.RESEND_API_KEY;
-    const recipientEmail = process.env.CONTACT_RECEIVER_EMAIL || "z.g.s.hirschfeld@gmail.com";
+    const recipientEmail = process.env.CONTACT_RECEIVER_EMAIL || "z.g.s.hirschfeld@outlook.com";
     const fromEmail = process.env.RESEND_FROM_EMAIL || "Portfolio Contact <onboarding@resend.dev>";
 
     // 2. E-mail dispatch via Resend API indien API-sleutel aanwezig is

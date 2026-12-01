@@ -15,6 +15,8 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { ToastProvider } from "@/components/Toast";
 import CookieConsent from "@/components/CookieConsent";
 import AnalyticsWrapper from "@/components/AnalyticsWrapper";
+import CommandPalette from "@/components/CommandPalette";
+import PortfolioAssistant from "@/components/PortfolioAssistant";
 
 const SITE_URL = "https://portfolio-zeno-hirschfeld.vercel.app";
 
@@ -91,7 +93,7 @@ const personAndWebSiteSchema = {
       familyName: "Hirschfeld",
       jobTitle: "Frontend Developer & UI/UX Designer",
       url: SITE_URL,
-      email: "mailto:z.g.s.hirschfeld@gmail.com",
+      email: "mailto:z.g.s.hirschfeld@outlook.com",
       telephone: "+31682456296",
       address: {
         "@type": "PostalAddress",
@@ -162,6 +164,12 @@ export default function RootLayout({
 
             {/* Vercel Web Analytics & Speed Insights (alleen actief na acceptatie) */}
             <AnalyticsWrapper />
+
+            {/* Snelle navigatie Command Palette (Ctrl+K) */}
+            <CommandPalette />
+
+            {/* Compacte Portfolio Assistent */}
+            <PortfolioAssistant />
           </ToastProvider>
         </ThemeProvider>
       </body>

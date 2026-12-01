@@ -16,7 +16,7 @@ const SITE_URL = "https://portfolio-zeno-hirschfeld.vercel.app";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Neem contact op met Zeno Hirschfeld — Frontend Developer en UI/UX Designer in Den Haag via e-mail (z.g.s.hirschfeld@gmail.com), telefoon (06 - 82 456 296) of het contactformulier.",
+    "Neem contact op met Zeno Hirschfeld — Frontend Developer en UI/UX Designer in Den Haag via e-mail (z.g.s.hirschfeld@outlook.com), telefoon (06 - 27 871 206) of het contactformulier.",
   alternates: {
     canonical: "/contact",
   },
@@ -37,7 +37,7 @@ const contactPageSchema = {
   mainEntity: {
     "@type": "Person",
     name: "Zeno Hirschfeld",
-    email: "mailto:z.g.s.hirschfeld@gmail.com",
+    email: "mailto:z.g.s.hirschfeld@outlook.com",
     telephone: "+31682456296",
     address: {
       "@type": "PostalAddress",

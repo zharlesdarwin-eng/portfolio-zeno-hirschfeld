@@ -42,8 +42,35 @@ export default function HorizontalGallery({ filteredProjects }: HorizontalGaller
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
   const [scrollLeftState, setScrollLeftState] = useState(0);
+  const [activeFilter, setActiveFilter] = useState<string>("Alles");
 
-  const displayProjects = filteredProjects || allProjects;
+  const filterCategories = ["Alles", "Frontend & UI", "Prototypes & Demo", "Fullstack & AI"];
+
+  const baseProjects = filteredProjects || allProjects;
+  const displayProjects = React.useMemo(() => {
+    if (activeFilter === "Alles") return baseProjects;
+    if (activeFilter === "Prototypes & Demo") {
+      return baseProjects.filter(
+        (p) =>
+          p.badgeTop.toLowerCase().includes("demo") ||
+          p.category.toLowerCase().includes("prototype") ||
+          p.category.toLowerCase().includes("infographic")
+      );
+    }
+    if (activeFilter === "Fullstack & AI") {
+      return baseProjects.filter(
+        (p) =>
+          p.category.toLowerCase().includes("fullstack") ||
+          p.category.toLowerCase().includes("ai") ||
+          p.technologies.some((t) => /next\.js|supabase|prisma|ai|gemini|claude/i.test(t))
+      );
+    }
+    return baseProjects.filter(
+      (p) =>
+        !p.badgeTop.toLowerCase().includes("demo") &&
+        !p.category.toLowerCase().includes("prototype")
+    );
+  }, [activeFilter, baseProjects]);
 
   /* ========================================================================
      3. SCROLL PROGRESS & PARALLAX CALCULATIES
@@ -188,6 +215,47 @@ export default function HorizontalGallery({ filteredProjects }: HorizontalGaller
         >
           <strong>Mijn portfolio</strong>
         </div>
+      </div>
+
+      {/* Subtiele Filterbalk + Command Palette Hint */}
+      <div className="relative z-20 flex flex-wrap items-center justify-between gap-3 px-6 sm:px-10 md:px-12 pt-4 pb-2">
+        <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projecten">
+          {filterCategories.map((cat) => {
+            const isActive = activeFilter === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => {
+                  setActiveFilter(cat);
+                  if (containerRef.current) {
+                    containerRef.current.scrollTo({ left: 0, behavior: "smooth" });
+                  }
+                }}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border ${
+                  isActive
+                    ? "bg-[#287094] dark:bg-cyan-500 text-white border-[#287094] dark:border-cyan-500 shadow-sm"
+                    : "bg-white/80 dark:bg-[#11161d]/80 text-slate-600 dark:text-slate-300 border-[#D3DCE1] dark:border-slate-800 hover:border-[#287094]/50 dark:hover:border-cyan-500/50"
+                }`}
+              >
+                {cat}
+              </button>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => window.dispatchEvent(new Event("open-command-palette"))}
+          className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-white/80 dark:bg-[#11161d]/80 text-slate-500 dark:text-slate-400 border border-[#D3DCE1] dark:border-slate-800 hover:text-[#287094] dark:hover:text-cyan-400 transition-colors"
+        >
+          <span>Snel zoeken</span>
+          <kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">
+            Ctrl K
+          </kbd>
+        </button>
       </div>
 
       {/* Horizontale Scroll Container */}

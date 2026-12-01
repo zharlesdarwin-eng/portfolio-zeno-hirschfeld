@@ -222,6 +222,37 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
             </div>
           </div>
 
+          {/* Case Study: Uitdaging, Aanpak & Resultaat */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="rounded-2xl p-5 bg-[#f6f6f6] dark:bg-[#0c1015] border border-[#D3DCE1] dark:border-slate-800">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#287094] dark:text-cyan-400">
+                01 · De Uitdaging
+              </span>
+              <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                {project.caseStudy?.challenge ||
+                  `Voor ${project.client} moest een overzichtelijke en gebruiksvriendelijke ${project.category.toLowerCase()} worden gerealiseerd die aansluit op de dagelijkse praktijk.`}
+              </p>
+            </div>
+            <div className="rounded-2xl p-5 bg-[#f6f6f6] dark:bg-[#0c1015] border border-[#D3DCE1] dark:border-slate-800">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#287094] dark:text-cyan-400">
+                02 · Aanpak &amp; Techniek
+              </span>
+              <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                {project.caseStudy?.approach ||
+                  `Opgebouwd met ${project.technologies.slice(0, 4).join(", ")} met focus op component-based development, responsiveness en onderhoudbare code.`}
+              </p>
+            </div>
+            <div className="rounded-2xl p-5 bg-[#f6f6f6] dark:bg-[#0c1015] border border-[#D3DCE1] dark:border-slate-800">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#287094] dark:text-cyan-400">
+                03 · Resultaat
+              </span>
+              <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                {project.caseStudy?.result ||
+                  `Een schaalbare en intuïtieve oplossing waarmee ${project.client} sneller en consistenter kan werken op zowel desktop als mobiel.`}
+              </p>
+            </div>
+          </div>
+
           {/* Functionele Highlights */}
           {project.features && project.features.length > 0 && (
             <div>

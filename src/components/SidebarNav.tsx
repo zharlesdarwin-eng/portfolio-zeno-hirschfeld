@@ -46,12 +46,12 @@ export default function SidebarNav() {
 
   const handleCopyEmail = (e: React.MouseEvent) => {
     e.preventDefault();
-    navigator.clipboard.writeText("z.g.s.hirschfeld@gmail.com").then(
+    navigator.clipboard.writeText("z.g.s.hirschfeld@outlook.com").then(
       () => {
         showToast("E-mailadres gekopieerd naar klembord!", "success");
       },
       () => {
-        window.location.href = "mailto:z.g.s.hirschfeld@gmail.com";
+        window.location.href = "mailto:z.g.s.hirschfeld@outlook.com";
       }
     );
   };
@@ -151,7 +151,7 @@ export default function SidebarNav() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              aria-label="Kopieer e-mailadres z.g.s.hirschfeld@gmail.com"
+              aria-label="Kopieer e-mailadres z.g.s.hirschfeld@outlook.com"
               title="Kopieer e-mailadres"
               className="text-[#3D3D3D] dark:text-slate-300 hover:text-[#287094] dark:hover:text-cyan-400 transition-colors p-2.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800"
             >
