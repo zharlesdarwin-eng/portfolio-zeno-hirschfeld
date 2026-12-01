@@ -1,0 +1,15 @@
+services:
+  portfolio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: portfolio-zeno-hirschfeld
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      # Vul optioneel in voor het contactformulier via Resend:
+      # - RESEND_API_KEY=re_...
+      # - CONTACT_RECEIVER_EMAIL=z.g.s.hirschfeld@outlook.com
