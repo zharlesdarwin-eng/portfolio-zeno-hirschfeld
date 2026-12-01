@@ -53,7 +53,7 @@ export default function ContactDetails() {
       key: "location",
       icon: MapPin,
       label: "Locatie",
-      value: "Den Haag",
+      value: "Utrecht",
       href: null,
       canCopy: false,
     },
