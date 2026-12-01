@@ -225,10 +225,10 @@ export default function OverMijPage() {
               </p>
             </div>
             <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
-              Als front-endontwikkelaar bij PixelPerfect werk ik al meer dan zes jaar aan het ontwerpen en realiseren van gebruiksvriendelijke en geavanceerde gebruikersinterfaces. Door mijn ervaring met Prisma ORM, Next.js en Tailwind CSS draag ik bij aan de ontwikkeling van innovatieve oplossingen die projecten naar een hoger niveau tillen.
+              Ik heb vier jaar als front-endontwikkelaar bij PixelPerfect gewerkt, nadat ik daar eerst een eenjarig traineeship had afgerond. In die periode heb ik geleerd om vanaf scratch code op te bouwen, herbruikbare componenten en eigen libraries te creëren, en in teamverband te werken via Azure. Daarnaast bouwde ik UI-designs uit in Figma, schreef ik technische documentatie en gaf ik trainingen bij klanten over het gebruik van hun applicatie.
             </p>
             <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
-              Mijn expertise in agentische AI-ontwikkeling en mijn focus op teamwork stellen mij in staat om waardevolle bijdragen te leveren aan multidisciplinaire teams en duurzame resultaten te behalen — met als passie het creëren van responsieve, intuïtieve software.
+              De laatste twee jaar heb ik mezelf verder ontwikkeld in het bouwen van complete full-stack webapplicaties en slimme oplossingen met behulp van AI en verschillende taalmodellen. Zo combineer ik mijn sterke front-endfundament met moderne technologieën en AI-automatisering om snel schaalbare, responsieve en intuïtieve producten neer te zetten.
             </p>
             <div className="flex flex-wrap gap-3 justify-center md:justify-start pt-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#287094]/10 dark:bg-cyan-500/15 text-[#287094] dark:text-cyan-300">
