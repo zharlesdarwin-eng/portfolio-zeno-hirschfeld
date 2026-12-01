@@ -101,7 +101,7 @@ const personAndWebSiteSchema = {
         addressRegion: "Zuid-Holland",
         addressCountry: "NL",
       },
-      sameAs: ["https://www.linkedin.com/in/zenohirschfeld/"],
+      sameAs: [],
       knowsAbout: [
         "Frontend Development",
         "React",

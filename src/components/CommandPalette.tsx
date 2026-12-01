@@ -122,14 +122,6 @@ export default function CommandPalette() {
         icon: <SunMoon className="w-4 h-4" />,
         onSelect: () => setTheme(resolvedTheme === "dark" ? "light" : "dark"),
       },
-      {
-        id: "act-linkedin",
-        group: "Acties",
-        title: "Open LinkedIn profiel",
-        subtitle: "linkedin.com/in/zenohirschfeld",
-        icon: <ExternalLink className="w-4 h-4" />,
-        onSelect: () => window.open("https://www.linkedin.com/in/zenohirschfeld/", "_blank", "noopener,noreferrer"),
-      },
     ];
 
     return [...navItems, ...projectItems, ...actionItems];

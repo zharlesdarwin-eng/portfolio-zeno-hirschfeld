@@ -139,15 +139,6 @@ export default function SidebarNav() {
         {/* Footer with Socials, Copyright and Cookie Settings link */}
         <div className="w-full pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-col items-center">
           <div className="flex justify-center items-center gap-4 mb-3">
-            <a
-              href="https://www.linkedin.com/in/zenohirschfeld/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn Profiel van Zeno Hirschfeld"
-              className="text-[#3D3D3D] dark:text-slate-300 hover:text-[#287094] dark:hover:text-cyan-400 transition-colors p-2.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800"
-            >
-              <LinkedinIcon className="w-5 h-5" />
-            </a>
             <button
               type="button"
               onClick={handleCopyEmail}
@@ -238,15 +229,6 @@ export default function SidebarNav() {
           {/* Mobile Footer */}
           <div className="p-6 border-t border-[#D3DCE1] dark:border-slate-800 bg-white dark:bg-[#11161d] flex flex-col items-center">
             <div className="flex justify-center items-center gap-8 mb-3">
-              <a
-                href="https://www.linkedin.com/in/zenohirschfeld/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="text-[#3D3D3D] dark:text-slate-300 hover:text-[#287094] dark:hover:text-cyan-400 transition-colors p-3 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800"
-              >
-                <LinkedinIcon className="w-7 h-7" />
-              </a>
               <button
                 type="button"
                 onClick={handleCopyEmail}
