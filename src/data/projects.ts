@@ -26,7 +26,7 @@ export const projects: Project[] = [
     title: "B2B Klantenportaal",
     client: "Eigen Project / B2B SaaS",
     category: "Fullstack & AI Webapplicatie",
-    image: "/images/projects/b2b-klantenportaal-showcase.svg",
+    image: "/images/projects/b2b-klantenportaal-showcase.png",
     description:
       "Een modern B2B klantenportaal waarin zakelijke klanten realtime projectvoortgang, documenten, facturen en supportaanvragen beheren vanuit één centraal dashboard.",
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "AI"],
@@ -45,7 +45,7 @@ export const projects: Project[] = [
     title: "AI Document & Intake Platform",
     client: "Eigen Project / AI Workflow",
     category: "Fullstack & AI Webapplicatie",
-    image: "/images/projects/ai-document-intake-showcase.svg",
+    image: "/images/projects/ai-document-intake-showcase.png",
     description:
       "Een geautomatiseerd intake- en documentverwerkingsplatform dat PDF's en formulieren uitleest, structureert met AI-modellen en direct doorzet naar workflows.",
     technologies: ["Next.js", "TypeScript", "Supabase", "Gemini", "Claude", "n8n"],
@@ -64,7 +64,7 @@ export const projects: Project[] = [
     title: "Multi-Tenant Afspraak & Planning Platform",
     client: "Eigen Project / SaaS",
     category: "Fullstack Webapplicatie",
-    image: "/images/projects/multitenant-afspraak-showcase.svg",
+    image: "/images/projects/multitenant-afspraak-showcase.png",
     description:
       "Een multi-tenant plannings- en afsprakensysteem waarmee meerdere organisaties elk hun eigen boekingsomgeving, diensten, beschikbaarheid en klantcommunicatie beheren.",
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL"],
