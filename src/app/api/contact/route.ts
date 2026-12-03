@@ -21,6 +21,11 @@ const ipRequests = new Map<string, { count: number; resetAt: number }>();
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
+  if (ipRequests.size > 1000) {
+    for (const [key, val] of ipRequests.entries()) {
+      if (now > val.resetAt) ipRequests.delete(key);
+    }
+  }
   const entry = ipRequests.get(ip);
   if (!entry || now > entry.resetAt) {
     ipRequests.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
@@ -64,7 +69,12 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!email || typeof email !== "string" || email.trim().length > 150 || !/\S+@\S+\.\S+/.test(email)) {
+    if (
+      !email ||
+      typeof email !== "string" ||
+      email.trim().length > 150 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
+    ) {
       return NextResponse.json(
         { error: "Vul een geldig e-mailadres in." },
         { status: 400 }
