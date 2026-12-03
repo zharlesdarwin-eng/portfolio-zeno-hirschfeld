@@ -341,7 +341,7 @@ export default function HorizontalGallery({ filteredProjects }: HorizontalGaller
           {/* Hulptip voor de bezoeker */}
           <span className="hidden sm:inline-flex items-center text-xs font-semibold text-slate-500 dark:text-slate-400 tracking-wide bg-white/75 dark:bg-slate-900/75 backdrop-blur-sm px-3 py-1 rounded-full shadow-2xs border border-slate-200/50 dark:border-slate-800/50">
             <MoveHorizontal className="w-3.5 h-3.5 mr-1.5 text-[#287094] dark:text-cyan-400" />
-            Scroll met muiswiel, sleep met de cursor of navigeer met pijltjestoetsen
+            Scroll, sleep of navigeer met pijltjestoetsen
           </span>
         </div>
       )}
