@@ -10,6 +10,5 @@ services:
     environment:
       - NODE_ENV=production
       - PORT=3001
-      # Vul optioneel in voor het contactformulier via Resend:
-      # - RESEND_API_KEY=re_...
-      # - CONTACT_RECEIVER_EMAIL=z.g.s.hirschfeld@outlook.com
+      - RESEND_API_KEY=${RESEND_API_KEY:-}
+      - CONTACT_RECEIVER_EMAIL=${CONTACT_RECEIVER_EMAIL:-z.g.s.hirschfeld@outlook.com}
