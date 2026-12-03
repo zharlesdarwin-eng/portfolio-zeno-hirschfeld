@@ -158,23 +158,33 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
         </span>
       </div>
 
-      {/* Hoofdkaart met Afbeelding en Inhoud */}
+      {/* Hoofdkaart met 2-koloms Hero en Inhoud */}
       <div className="w-full max-w-4xl bg-white dark:bg-[#11161d] rounded-3xl overflow-hidden shadow-xl border border-[#D3DCE1] dark:border-slate-800 mb-10 transition-colors">
-        <ProjectDetailImage
-          image={project.image}
-          title={project.title}
-          badgeTop={project.badgeTop}
-          badgeBottom={project.badgeBottom}
-        />
-
         <div className="p-6 sm:p-10 md:p-12 space-y-8">
-          <div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black font-heading text-[#287094] dark:text-cyan-400 tracking-tight mb-3">
-              {project.title}
-            </h1>
-            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
-              {project.description}
-            </p>
+          {/* 2-koloms Hero: Links info, Rechts compacte showcase (max 360px zodat 375px afbeeldingen scherp blijven) */}
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-8 items-center">
+            <div className="space-y-4">
+              <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#287094]/10 dark:bg-cyan-500/15 text-[#287094] dark:text-cyan-300">
+                <span>{project.badgeTop}</span>
+                <span>·</span>
+                <span>{project.badgeBottom}</span>
+              </div>
+              <h1 className="text-3xl sm:text-4xl lg:text-[2.6rem] font-black font-heading text-[#287094] dark:text-cyan-400 tracking-tight leading-tight">
+                {project.title}
+              </h1>
+              <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+                {project.description}
+              </p>
+            </div>
+
+            <div className="w-full max-w-[340px] mx-auto lg:mx-0 rounded-2xl overflow-hidden shadow-lg border border-[#D3DCE1] dark:border-slate-800 bg-[#f6f6f6] dark:bg-[#0c1015]">
+              <ProjectDetailImage
+                image={project.image}
+                title={project.title}
+                badgeTop={project.badgeTop}
+                badgeBottom={project.badgeBottom}
+              />
+            </div>
           </div>
 
           {/* Metadata Grid */}
