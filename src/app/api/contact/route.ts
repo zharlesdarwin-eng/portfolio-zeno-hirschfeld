@@ -15,37 +15,81 @@
 
 import { NextResponse } from "next/server";
 
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minuten
+const RATE_LIMIT_MAX = 5;
+const ipRequests = new Map<string, { count: number; resetAt: number }>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const entry = ipRequests.get(ip);
+  if (!entry || now > entry.resetAt) {
+    ipRequests.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return false;
+  }
+  if (entry.count >= RATE_LIMIT_MAX) {
+    return true;
+  }
+  entry.count += 1;
+  return false;
+}
+
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 export async function POST(request: Request) {
   try {
+    const forwardedFor = request.headers.get("x-forwarded-for");
+    const clientIp = forwardedFor ? forwardedFor.split(",")[0].trim() : "unknown";
+    if (isRateLimited(clientIp)) {
+      return NextResponse.json(
+        { error: "Je hebt te veel berichten verstuurd. Probeer het over enkele minuten opnieuw." },
+        { status: 429 }
+      );
+    }
+
     const body = await request.json();
     const { name, email, subject, message } = body;
 
-    // 1. Server-side validatie
-    if (!name || typeof name !== "string" || !name.trim()) {
+    // 1. Server-side validatie & lengtechecks
+    if (!name || typeof name !== "string" || !name.trim() || name.trim().length > 100) {
       return NextResponse.json(
-        { error: "Naam is een verplicht veld." },
+        { error: "Vul een geldige naam in (maximaal 100 tekens)." },
         { status: 400 }
       );
     }
 
-    if (!email || typeof email !== "string" || !/\S+@\S+\.\S+/.test(email)) {
+    if (!email || typeof email !== "string" || email.trim().length > 150 || !/\S+@\S+\.\S+/.test(email)) {
       return NextResponse.json(
         { error: "Vul een geldig e-mailadres in." },
         { status: 400 }
       );
     }
 
-    if (!message || typeof message !== "string" || !message.trim()) {
+    if (!message || typeof message !== "string" || !message.trim() || message.trim().length > 5000) {
       return NextResponse.json(
-        { error: "Bericht mag niet leeg zijn." },
+        { error: "Bericht mag niet leeg zijn (maximaal 5000 tekens)." },
         { status: 400 }
       );
     }
 
     const cleanName = name.trim();
     const cleanEmail = email.trim();
-    const cleanSubject = subject ? subject.trim() : "Nieuw contactbericht via Portfolio";
+    const cleanSubject =
+      typeof subject === "string" && subject.trim()
+        ? subject.trim().slice(0, 150)
+        : "Nieuw contactbericht via Portfolio";
     const cleanMessage = message.trim();
+
+    const safeName = escapeHtml(cleanName);
+    const safeEmail = escapeHtml(cleanEmail);
+    const safeSubject = escapeHtml(cleanSubject);
+    const safeMessage = escapeHtml(cleanMessage);
 
     const apiKey = process.env.RESEND_API_KEY;
     const recipientEmail = process.env.CONTACT_RECEIVER_EMAIL || "z.g.s.hirschfeld@outlook.com";
@@ -57,11 +101,11 @@ export async function POST(request: Request) {
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1e293b; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; rounded-xl;">
           <h2 style="color: #287094; margin-top: 0;">Nieuw bericht via Portfolio Zeno Hirschfeld</h2>
           <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 16px 0;" />
-          <p style="margin: 8px 0;"><strong>Afzender:</strong> ${cleanName}</p>
-          <p style="margin: 8px 0;"><strong>E-mailadres:</strong> <a href="mailto:${cleanEmail}">${cleanEmail}</a></p>
-          <p style="margin: 8px 0;"><strong>Onderwerp:</strong> ${cleanSubject}</p>
+          <p style="margin: 8px 0;"><strong>Afzender:</strong> ${safeName}</p>
+          <p style="margin: 8px 0;"><strong>E-mailadres:</strong> <a href="mailto:${safeEmail}">${safeEmail}</a></p>
+          <p style="margin: 8px 0;"><strong>Onderwerp:</strong> ${safeSubject}</p>
           <div style="margin-top: 20px; padding: 16px; background-color: #f8fafc; border-left: 4px solid #287094; border-radius: 4px;">
-            <p style="margin: 0; white-space: pre-wrap; font-size: 15px; line-height: 1.6;">${cleanMessage}</p>
+            <p style="margin: 0; white-space: pre-wrap; font-size: 15px; line-height: 1.6;">${safeMessage}</p>
           </div>
           <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 24px 0 16px 0;" />
           <p style="font-size: 12px; color: #94a3b8; margin: 0;">Verzonden vanaf portfolio-zeno-hirschfeld.vercel.app</p>
@@ -86,7 +130,10 @@ export async function POST(request: Request) {
       if (!resendRes.ok) {
         const errorData = await resendRes.json().catch(() => ({}));
         console.error("Resend API fout:", errorData);
-        // Fallback: log de inhoud lokaal en geef response terug
+        return NextResponse.json(
+          { error: "Het verzenden van de e-mail is mislukt. Probeer het later opnieuw." },
+          { status: 502 }
+        );
       }
     } else {
       // In ontwikkelmodus / vóór configuratie van API sleutel
