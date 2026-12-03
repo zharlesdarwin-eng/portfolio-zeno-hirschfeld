@@ -26,11 +26,8 @@ export default function AnalyticsWrapper() {
 
     // 2. Luister naar realtime toestemmingswijzigingen (zonder pagina-herlaad)
     const handleConsentChange = (e: Event) => {
-      const customEvent = e as CustomEvent<string>;
-      if (customEvent.detail === "accepted") {
-        setHasConsent(true);
-      } else {
-        setHasConsent(false);
+      if (e instanceof CustomEvent && typeof e.detail === "string") {
+        setHasConsent(e.detail === "accepted");
       }
     };
 

@@ -47,6 +47,10 @@ function escapeHtml(str: string): string {
     .replace(/'/g, "&#39;");
 }
 
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
 export async function POST(request: Request) {
   try {
     const forwardedFor = request.headers.get("x-forwarded-for");
@@ -58,8 +62,14 @@ export async function POST(request: Request) {
       );
     }
 
-    const body = await request.json();
-    const { name, email, subject, message } = body;
+    const rawBody: unknown = await request.json();
+    if (!isPlainObject(rawBody)) {
+      return NextResponse.json(
+        { error: "Ongeldig verzoekformaat." },
+        { status: 400 }
+      );
+    }
+    const { name, email, subject, message } = rawBody;
 
     // 1. Server-side validatie & lengtechecks
     if (!name || typeof name !== "string" || !name.trim() || name.trim().length > 100) {
