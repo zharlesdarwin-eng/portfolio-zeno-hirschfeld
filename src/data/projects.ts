@@ -20,6 +20,63 @@ import { Project } from "@/types/project";
  */
 export const projects: Project[] = [
   {
+    slug: "b2b-klantenportaal",
+    badgeTop: "FULLSTACK & AI",
+    badgeBottom: "B2B KLANTENPORTAAL",
+    title: "B2B Klantenportaal",
+    client: "Eigen Project / B2B SaaS",
+    category: "Fullstack & AI Webapplicatie",
+    image: "/images/projects/b2b-klantenportaal-showcase.svg",
+    description:
+      "Een modern B2B klantenportaal waarin zakelijke klanten realtime projectvoortgang, documenten, facturen en supportaanvragen beheren vanuit één centraal dashboard.",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "AI"],
+    year: "2025",
+    features: [
+      "Rolgebaseerde toegang (RBAC) voor beheerders en zakelijke klantaccounts",
+      "Realtime statusoverzicht van lopende opdrachten, tickets en documenten",
+      "Geautomatiseerde notificaties en slimme zoekfunctie",
+      "Schaalbare fullstack architectuur met Next.js, Prisma en PostgreSQL"
+    ]
+  },
+  {
+    slug: "ai-document-intake",
+    badgeTop: "AI & AUTOMATION",
+    badgeBottom: "AI DOCUMENT INTAKE",
+    title: "AI Document & Intake Platform",
+    client: "Eigen Project / AI Workflow",
+    category: "Fullstack & AI Webapplicatie",
+    image: "/images/projects/ai-document-intake-showcase.svg",
+    description:
+      "Een geautomatiseerd intake- en documentverwerkingsplatform dat PDF's en formulieren uitleest, structureert met AI-modellen en direct doorzet naar workflows.",
+    technologies: ["Next.js", "TypeScript", "Supabase", "Gemini", "Claude", "n8n"],
+    year: "2025",
+    features: [
+      "Automatische extractie en samenvatting van geüploade documenten via AI",
+      "Gestructureerde intake-flow met directe validatie en datakoppeling",
+      "Workflow-automatisering met n8n en webhook-integraties",
+      "Veilige opslag en authenticatie via Supabase"
+    ]
+  },
+  {
+    slug: "multitenant-afspraak",
+    badgeTop: "MULTI-TENANT SAAS",
+    badgeBottom: "AFSPRAAK PLATFORM",
+    title: "Multi-Tenant Afspraak & Planning Platform",
+    client: "Eigen Project / SaaS",
+    category: "Fullstack Webapplicatie",
+    image: "/images/projects/multitenant-afspraak-showcase.svg",
+    description:
+      "Een multi-tenant plannings- en afsprakensysteem waarmee meerdere organisaties elk hun eigen boekingsomgeving, diensten, beschikbaarheid en klantcommunicatie beheren.",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL"],
+    year: "2025",
+    features: [
+      "Strikt gescheiden multi-tenant data-architectuur per organisatie",
+      "Interactieve kalender en realtime beschikbaarheidsberekening",
+      "Eigen boekingspagina en instelbare diensten per tenant",
+      "Automatische afspraakbevestigingen en herinneringen"
+    ]
+  },
+  {
     slug: "an-verhuurders",
     badgeTop: "VERHUURDERS",
     badgeBottom: "A&N VASTGOED",
