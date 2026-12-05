@@ -12,3 +12,4 @@ services:
       - PORT=3001
       - RESEND_API_KEY=${RESEND_API_KEY:-}
       - CONTACT_RECEIVER_EMAIL=${CONTACT_RECEIVER_EMAIL:-z.g.s.hirschfeld@outlook.com}
+      - RESEND_FROM_EMAIL=${RESEND_FROM_EMAIL:-Portfolio <contact@zenohirschfeld.dev>}
