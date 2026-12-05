@@ -98,11 +98,11 @@ export async function POST(request: Request) {
       );
     }
 
-    const cleanName = name.trim();
+    const cleanName = name.trim().replace(/[\r\n]+/g, " ");
     const cleanEmail = email.trim();
     const cleanSubject =
       typeof subject === "string" && subject.trim()
-        ? subject.trim().slice(0, 150)
+        ? subject.trim().replace(/[\r\n]+/g, " ").slice(0, 150)
         : "Nieuw contactbericht via Portfolio";
     const cleanMessage = message.trim();
 
