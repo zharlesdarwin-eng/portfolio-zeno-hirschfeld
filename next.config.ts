@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   ...(process.env.DOCKER_BUILD === "true" ? { output: "standalone" as const } : {}),
+  poweredByHeader: false,
   reactStrictMode: true,
   images: {
     unoptimized: true,
