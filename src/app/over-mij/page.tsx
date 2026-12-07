@@ -123,7 +123,7 @@ export default function OverMijPage() {
                 <Palette className="w-3.5 h-3.5" /> UI/UX
               </Badge>
               <Badge variant="neutral">
-                <Briefcase className="w-3.5 h-3.5" /> Den Haag
+                <Briefcase className="w-3.5 h-3.5" /> Utrecht
               </Badge>
               <PrintCvButton />
             </div>
