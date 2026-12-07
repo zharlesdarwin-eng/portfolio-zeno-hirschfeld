@@ -36,7 +36,15 @@ export const projects: Project[] = [
       "Realtime statusoverzicht van lopende opdrachten, tickets en documenten",
       "Geautomatiseerde notificaties en slimme zoekfunctie",
       "Schaalbare fullstack architectuur met Next.js en PostgreSQL"
-    ]
+    ],
+    caseStudy: {
+      challenge:
+        "Op basis van een zelfbedachte use case ontwierp en bouwde ik een overzichtelijk B2B SaaS klantenportaal om versnipperde e-mailcommunicatie rondom projectstatus, facturen en klantvragen te centraliseren.",
+      approach:
+        "Opgebouwd met Next.js, TypeScript, Tailwind CSS en PostgreSQL met strikte rolgebaseerde toegang (RBAC) voor zowel het interne team als externe zakelijke klanten.",
+      result:
+        "Eén centraal portaal waar klanten direct voortgang, milestones en documenten inzien zonder eindeloos heen-en-weer mailen."
+    }
   },
   {
     slug: "ai-document-intake",
@@ -55,7 +63,15 @@ export const projects: Project[] = [
       "Gestructureerde intake-flow met directe validatie en datakoppeling",
       "Workflow-automatisering met n8n en webhook-integraties",
       "Veilige opslag en authenticatie via Supabase"
-    ]
+    ],
+    caseStudy: {
+      challenge:
+        "Op basis van een zelfbedachte use case ontwierp en bouwde ik een overzichtelijke, gebruiksvriendelijke full-stack & AI-webapplicatie om het handmatig doorlezen en samenvatten van klantbriefings en offertes te automatiseren.",
+      approach:
+        "Gebouwd met Next.js, TypeScript en Supabase voor veilige documentopslag, gecombineerd met AI-modellen (Gemini/Claude) voor bronvermelde extractie en n8n-workflows.",
+      result:
+        "Een snelle intake-assistent die documenten direct indexeert en teamleden binnen seconden de juiste antwoorden met bronvermelding geeft."
+    }
   },
   {
     slug: "multitenant-afspraak",
@@ -74,7 +90,15 @@ export const projects: Project[] = [
       "Interactieve kalender en realtime beschikbaarheidsberekening",
       "Eigen boekingspagina en instelbare diensten per tenant",
       "Automatische afspraakbevestigingen en herinneringen"
-    ]
+    ],
+    caseStudy: {
+      challenge:
+        "Op basis van een zelfbedachte use case ontwierp en bouwde ik een multi-tenant afspraken- en offerteplatform om handmatige planning en losse aanvragen voor vakmensen en bedrijven te stroomlijnen.",
+      approach:
+        "Ontwikkeld met Next.js, React, TypeScript, Tailwind CSS en PostgreSQL, waarbij elke organisatie een eigen afgeschermde werkruimte en publieke boekingslink krijgt.",
+      result:
+        "Klanten plannen zelfstandig een afspraak met directe richtprijs, terwijl bedrijven alle aanvragen en beschikbaarheid vanuit één dashboard beheren."
+    }
   },
   {
     slug: "an-verhuurders",
