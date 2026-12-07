@@ -138,7 +138,7 @@ export const projects: Project[] = [
     image: "/images/projects/an-verhuurders-showcase.png",
     description:
       "Een op maat gemaakt portaal voor verhuurders van A&N Vastgoed, waarmee pandeigenaren realtime inzicht hebben in verhuurstatussen, documenten en financiële overzichten.",
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "REST API", "Responsive Design"],
+    technologies: ["Eigen SCSS libraries", "Vanilla JS", "Leaflet", "Chart.js", "C#", "Umbraco"],
     year: "2023",
     features: [
       "Inzage in huurovereenkomsten en status van panden",
@@ -157,7 +157,7 @@ export const projects: Project[] = [
     image: "/images/projects/an-backoffice-showcase.png",
     description:
       "Een geavanceerd intern beheersysteem voor het beheren van vastgoedportefeuilles, huurdersdossiers, automatische facturatie en communicatiestromen.",
-    technologies: ["React", "TypeScript", "Tailwind CSS", "Data Tables", "Role-based Access"],
+    technologies: ["Eigen SCSS libraries", "Vanilla JS", "Chart.js", "Leaflet", "C#", "Umbraco"],
     year: "2023",
     features: [
       "Centraal beheer van duizenden vastgoedobjecten",
@@ -214,7 +214,7 @@ export const projects: Project[] = [
     image: "/images/projects/ANwebsite-showcase.png",
     description:
       "Klikbaar prototype van de vernieuwde publieke website van A&N Vastgoed, gericht op een soepele zoek- en vindervaring voor woningzoekenden.",
-    technologies: ["Figma to Code", "Interactive States", "Tailwind CSS", "Prototyping"],
+    technologies: ["Eigen SCSS libraries", "Vanilla JS", "Leaflet", "Three.js", "C#", "Umbraco"],
     year: "2022",
     features: [
       "Interactieve woningzoekmachine met directe filters",
