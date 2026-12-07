@@ -42,7 +42,7 @@ export const projects: Project[] = [
     slug: "ai-document-intake",
     badgeTop: "AI & AUTOMATION",
     badgeBottom: "AI DOCUMENT INTAKE",
-    title: "AI Document & Intake Platform",
+    title: "Document & Intake Platform",
     client: "Eigen project / AI Workflow",
     category: "Fullstack & AI Webapplicatie",
     image: "/images/projects/ai-document-intake-showcase.png",
