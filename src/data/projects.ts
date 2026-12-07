@@ -30,7 +30,7 @@ export const projects: Project[] = [
     description:
       "Een B2B-klantenportaal waarin zakelijke klanten direct de voortgang van hun project, documenten, facturen en supporttickets op één plek bijhouden.",
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "AI"],
-    year: "2025",
+    year: "2026",
     features: [
       "Rolgebaseerde toegang (RBAC) voor beheerders en zakelijke klantaccounts",
       "Realtime statusoverzicht van lopende opdrachten, tickets en documenten",
@@ -49,7 +49,7 @@ export const projects: Project[] = [
     description:
       "Een slim intake- en documentplatform dat geüploade PDF's en formulieren automatisch uitleest met AI, samenvat met bronvermelding en doorzet naar je workflow.",
     technologies: ["Next.js", "TypeScript", "Supabase", "Gemini", "Claude", "n8n"],
-    year: "2025",
+    year: "2026",
     features: [
       "Automatische extractie en samenvatting van geüploade documenten via AI",
       "Gestructureerde intake-flow met directe validatie en datakoppeling",
@@ -68,7 +68,7 @@ export const projects: Project[] = [
     description:
       "Een multi-tenant boekingssysteem waarmee bedrijven hun eigen afsprakenpagina, diensten, beschikbaarheid en klantcommunicatie zelf beheren.",
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL"],
-    year: "2025",
+    year: "2026",
     features: [
       "Strikt gescheiden multi-tenant data-architectuur per organisatie",
       "Interactieve kalender en realtime beschikbaarheidsberekening",
