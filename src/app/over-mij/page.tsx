@@ -102,7 +102,7 @@ export default function OverMijPage() {
                 Zeno Hirschfeld
               </h2>
               <p className="text-sm sm:text-base font-medium text-[#23617F] dark:text-cyan-300/90 mt-1">
-                Front-endontwikkelaar bij PixelPerfect · Agentische AI-ontwikkeling · Supabase · Tailwind CSS
+                Front-endontwikkelaar · UI/UX · Agentische AI-ontwikkeling
               </p>
             </div>
             <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
