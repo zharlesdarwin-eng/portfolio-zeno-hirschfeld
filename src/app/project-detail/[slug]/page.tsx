@@ -264,7 +264,11 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                 {project.caseStudy?.approach ||
                   `Opgebouwd met ${project.technologies
                     .slice(0, 4)
-                    .map((t) => (t === "Eigen SCSS libraries" ? "eigen SCSS libraries" : t))
+                    .map((t) => {
+                      const keepCase = /^(SVG|SCSS|CSS|JS|HTML|HTML5|CSS3|AI|UI|UX|C#|API|REST|SEO|JSON-LD|CMS|CRM|RBAC|B2B|SaaS|Next\.js|React|TypeScript|Tailwind|Figma|Umbraco|Leaflet|Chart\.js|Three\.js|Prisma|Supabase|Vercel|PostgreSQL|Gemini|Claude|n8n|Docker)/i.test(t);
+                      if (t === "Eigen SCSS libraries") return "eigen SCSS libraries";
+                      return keepCase ? t : t.toLowerCase();
+                    })
                     .join(", ")} met focus op component-based development, responsiveness en onderhoudbare code.`}
               </p>
             </div>
