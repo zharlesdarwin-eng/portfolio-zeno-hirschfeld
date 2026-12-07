@@ -16,7 +16,6 @@ import { ToastProvider } from "@/components/Toast";
 import CookieConsent from "@/components/CookieConsent";
 import AnalyticsWrapper from "@/components/AnalyticsWrapper";
 import CommandPalette from "@/components/CommandPalette";
-import PortfolioAssistant from "@/components/PortfolioAssistant";
 
 const SITE_URL = "https://portfolio-zeno-hirschfeld.vercel.app";
 
@@ -167,9 +166,6 @@ export default function RootLayout({
 
             {/* Snelle navigatie Command Palette (Ctrl+K) */}
             <CommandPalette />
-
-            {/* Compacte Portfolio Assistent */}
-            <PortfolioAssistant />
           </ToastProvider>
         </ThemeProvider>
       </body>
