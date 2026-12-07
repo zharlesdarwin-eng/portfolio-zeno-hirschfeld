@@ -44,32 +44,16 @@ export default function HorizontalGallery({ filteredProjects }: HorizontalGaller
   const [scrollLeftState, setScrollLeftState] = useState(0);
   const [activeFilter, setActiveFilter] = useState<string>("Alles");
 
-  const filterCategories = ["Alles", "Frontend & UI", "Prototypes & Demo", "Fullstack & AI"];
+  const filterCategories = ["Alles", "Frontend & UI", "Fullstack & AI"];
+  const fullstackSlugs = ["b2b-klantenportaal", "ai-document-intake", "multitenant-afspraak"];
 
   const baseProjects = filteredProjects || allProjects;
   const displayProjects = React.useMemo(() => {
     if (activeFilter === "Alles") return baseProjects;
-    if (activeFilter === "Prototypes & Demo") {
-      return baseProjects.filter(
-        (p) =>
-          p.badgeTop.toLowerCase().includes("demo") ||
-          p.category.toLowerCase().includes("prototype") ||
-          p.category.toLowerCase().includes("infographic")
-      );
-    }
     if (activeFilter === "Fullstack & AI") {
-      return baseProjects.filter(
-        (p) =>
-          p.category.toLowerCase().includes("fullstack") ||
-          p.category.toLowerCase().includes("ai") ||
-          p.technologies.some((t) => /next\.js|supabase|prisma|ai|gemini|claude/i.test(t))
-      );
+      return baseProjects.filter((p) => fullstackSlugs.includes(p.slug));
     }
-    return baseProjects.filter(
-      (p) =>
-        !p.badgeTop.toLowerCase().includes("demo") &&
-        !p.category.toLowerCase().includes("prototype")
-    );
+    return baseProjects.filter((p) => !fullstackSlugs.includes(p.slug));
   }, [activeFilter, baseProjects]);
 
   /* ========================================================================
