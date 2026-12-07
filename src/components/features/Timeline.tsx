@@ -78,8 +78,8 @@ export function Timeline({ items }: TimelineProps) {
           return (
             <div
               key={`${item.period}-${item.title}`}
-              className={`relative flex flex-col sm:flex-row items-start group ${
-                idx > 0 ? "sm:-mt-16" : ""
+              className={`relative flex flex-col sm:flex-row items-start group pointer-events-none ${
+                idx > 0 ? "sm:-mt-28" : ""
               }`}
             >
               <div
@@ -90,11 +90,11 @@ export function Timeline({ items }: TimelineProps) {
                 {isEducation ? <GraduationCap className="w-3.5 h-3.5" /> : <Briefcase className="w-3.5 h-3.5" />}
               </div>
 
-              <div className={`w-full sm:w-1/2 pl-8 sm:pl-0 ${isLeft ? "sm:pr-10" : "hidden sm:block sm:pr-10"}`}>
+              <div className={`w-full sm:w-1/2 pl-8 sm:pl-0 pointer-events-auto ${isLeft ? "sm:pr-10" : "hidden sm:block sm:pr-10 sm:pointer-events-none"}`}>
                 {isLeft && <TimelineCard item={item} alignRight />}
               </div>
 
-              <div className={`w-full sm:w-1/2 pl-8 sm:pl-10 ${!isLeft ? "" : "hidden sm:block"}`}>
+              <div className={`w-full sm:w-1/2 pl-8 sm:pl-10 pointer-events-auto ${!isLeft ? "" : "hidden sm:block sm:pointer-events-none"}`}>
                 {!isLeft && <TimelineCard item={item} />}
               </div>
             </div>
