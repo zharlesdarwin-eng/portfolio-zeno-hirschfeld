@@ -233,7 +233,7 @@ export const projects: Project[] = [
     image: "/images/projects/an-svg-showcase.png",
     description:
       "Op maat gemaakte vector illustraties en interactieve infographics om complexe verhuur- en beheerprocessen in één oogopslag inzichtelijk te maken.",
-    technologies: ["SVG", "SCSS Animations", "jQuery", "Vector Design", "Responsive Layouts"],
+    technologies: ["SVG", "SCSS Animations", "Vector Design", "Responsive Layouts"],
     year: "2022",
     features: [
       "Kwalitatief schaalbare illustraties voor alle schermresoluties",
