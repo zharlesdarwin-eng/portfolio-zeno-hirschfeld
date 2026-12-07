@@ -138,7 +138,7 @@ export const projects: Project[] = [
     image: "/images/projects/an-verhuurders-showcase.png",
     description:
       "Een op maat gemaakt portaal voor verhuurders van A&N Vastgoed, waarmee pandeigenaren realtime inzicht hebben in verhuurstatussen, documenten en financiële overzichten.",
-    technologies: ["Eigen SCSS libraries", "Vanilla JS", "Leaflet", "Chart.js", "C#", "Umbraco"],
+    technologies: ["Eigen SCSS libraries", "Vanilla JS", "jQuery", "Leaflet", "Chart.js", "C#", "Umbraco"],
     year: "2023",
     features: [
       "Inzage in huurovereenkomsten en status van panden",
@@ -157,7 +157,7 @@ export const projects: Project[] = [
     image: "/images/projects/an-backoffice-showcase.png",
     description:
       "Een geavanceerd intern beheersysteem voor het beheren van vastgoedportefeuilles, huurdersdossiers, automatische facturatie en communicatiestromen.",
-    technologies: ["Eigen SCSS libraries", "Vanilla JS", "Chart.js", "Leaflet", "C#", "Umbraco"],
+    technologies: ["Eigen SCSS libraries", "Vanilla JS", "jQuery", "Chart.js", "Leaflet", "C#", "Umbraco"],
     year: "2023",
     features: [
       "Centraal beheer van duizenden vastgoedobjecten",
@@ -214,7 +214,7 @@ export const projects: Project[] = [
     image: "/images/projects/ANwebsite-showcase.png",
     description:
       "Klikbaar prototype van de vernieuwde publieke website van A&N Vastgoed, gericht op een soepele zoek- en vindervaring voor woningzoekenden.",
-    technologies: ["Eigen SCSS libraries", "Vanilla JS", "Leaflet", "Three.js", "C#", "Umbraco"],
+    technologies: ["Eigen SCSS libraries", "Vanilla JS", "jQuery", "Leaflet", "Three.js", "C#", "Umbraco"],
     year: "2022",
     features: [
       "Interactieve woningzoekmachine met directe filters",
@@ -233,7 +233,7 @@ export const projects: Project[] = [
     image: "/images/projects/an-svg-showcase.png",
     description:
       "Op maat gemaakte vector illustraties en interactieve infographics om complexe verhuur- en beheerprocessen in één oogopslag inzichtelijk te maken.",
-    technologies: ["SVG", "SCSS Animations", "Vector Design", "Responsive Layouts"],
+    technologies: ["SVG", "SCSS Animations", "jQuery", "Vector Design", "Responsive Layouts"],
     year: "2022",
     features: [
       "Kwalitatief schaalbare illustraties voor alle schermresoluties",
@@ -252,7 +252,7 @@ export const projects: Project[] = [
     image: "/images/projects/IntuneBO-showcase.png",
     description:
       "Een modulaire HTML en (S)CSS componentenbibliotheek voor de Intune backoffice, met herbruikbare formulieren, datatabellen en statusindicatoren.",
-    technologies: ["SCSS / SASS", "Modular SCSS", "HTML5 Semantics", "UI Components"],
+    technologies: ["SCSS / SASS", "Modular SCSS", "jQuery", "HTML5 Semantics", "UI Components"],
     year: "2021",
     features: [
       "Strikte semantische HTML-structuur met hoge toegankelijkheid",
