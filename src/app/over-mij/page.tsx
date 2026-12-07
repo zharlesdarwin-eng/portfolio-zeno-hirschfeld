@@ -88,7 +88,7 @@ export default function OverMijPage() {
           Over Mij
         </h1>
         <p className="text-base sm:text-lg lg:text-xl text-[#3D3D3D] dark:text-slate-300 max-w-2xl mx-auto font-normal leading-relaxed">
-          Front-endontwikkelaar en UI/UX-designer uit Utrecht. Ik bouw snelle, overzichtelijke webapplicaties waar gebruikers niet over na hoeven te denken.
+          Gedreven frontend developer en designer met een passie voor intuïtieve interfaces, moderne webarchitectuur en doordacht visueel design.
         </p>
       </div>
 
@@ -103,14 +103,14 @@ export default function OverMijPage() {
                 Zeno Hirschfeld
               </h2>
               <p className="text-sm sm:text-base font-medium text-[#23617F] dark:text-cyan-300/90 mt-1">
-                Front-endontwikkelaar bij PixelPerfect · Agentische AI-ontwikkeling · Prisma ORM · Tailwind CSS
+                Front-endontwikkelaar bij PixelPerfect · Agentische AI-ontwikkeling · Supabase · Tailwind CSS
               </p>
             </div>
             <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
-              Ik heb vier jaar als front-endontwikkelaar bij PixelPerfect gewerkt, nadat ik daar eerst een eenjarig traineeship had afgerond. Daar leerde ik vanaf nul schone code opbouwen, herbruikbare componenten en eigen libraries maken, en samenwerken in teams via Azure. Ook werkte ik UI-designs uit in Figma, schreef ik documentatie en gaf ik trainingen bij klanten over hun eigen applicatie.
+              Ik heb vier jaar als front-endontwikkelaar bij PixelPerfect gewerkt, nadat ik daar eerst een eenjarig traineeship had afgerond. In die periode heb ik geleerd om vanaf scratch code op te bouwen, herbruikbare componenten en eigen libraries te creëren. Uiteraard werd er gewerkt in teamverband met Azure. Daarnaast schetste ik wireframes met Balsamiq om de requirements van klant goed in kaart te brengen. Vervolgens bouwde ik UI-designs uit in Figma. Ook de nazorg verzorgde ik door middel van het schrijven van de technische documentatie en gaf ik trainingen bij klanten over het gebruik van hun applicatie.
             </p>
             <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
-              De afgelopen twee jaar heb ik me daarnaast verdiept in full-stack webapplicaties en AI-automatisering. Door mijn front-endbasis te combineren met Next.js, databases en verschillende AI-modellen zet ik nu in korte tijd werkende producten en MVP&apos;s neer.
+              De laatste twee jaar heb ik mezelf verder ontwikkeld in het bouwen van complete full-stack webapplicaties en slimme oplossingen met behulp van AI en verschillende modellen. Zo combineer ik mijn sterke front-end fundament met moderne technologieën en AI-automatisering om snel schaalbare, responsieve en intuïtieve webapplicaties neer te zetten.
             </p>
             <div className="flex flex-wrap gap-3 justify-center md:justify-start pt-2">
               <Badge variant="primary">
