@@ -29,13 +29,13 @@ export const projects: Project[] = [
     image: "/images/projects/b2b-klantenportaal-showcase.png",
     description:
       "Een B2B-klantenportaal waarin zakelijke klanten direct de voortgang van hun project, documenten, facturen en supporttickets op één plek bijhouden.",
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "AI"],
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "AI"],
     year: "2025",
     features: [
       "Rolgebaseerde toegang (RBAC) voor beheerders en zakelijke klantaccounts",
       "Realtime statusoverzicht van lopende opdrachten, tickets en documenten",
       "Geautomatiseerde notificaties en slimme zoekfunctie",
-      "Schaalbare fullstack architectuur met Next.js, Prisma en PostgreSQL"
+      "Schaalbare fullstack architectuur met Next.js en PostgreSQL"
     ]
   },
   {
@@ -67,7 +67,7 @@ export const projects: Project[] = [
     image: "/images/projects/multitenant-afspraak-showcase.png",
     description:
       "Een multi-tenant boekingssysteem waarmee bedrijven hun eigen afsprakenpagina, diensten, beschikbaarheid en klantcommunicatie zelf beheren.",
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL"],
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL"],
     year: "2025",
     features: [
       "Strikt gescheiden multi-tenant data-architectuur per organisatie",
