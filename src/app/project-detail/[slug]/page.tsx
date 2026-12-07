@@ -253,7 +253,9 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
               </span>
               <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
                 {project.caseStudy?.challenge ||
-                  `Voor ${project.client} moest een overzichtelijke en gebruiksvriendelijke ${project.category.toLowerCase()} worden gerealiseerd die aansluit op de dagelijkse praktijk.`}
+                  `Voor ${project.client} moest een overzichtelijke en gebruiksvriendelijke ${project.category
+                    .toLowerCase()
+                    .replace(/\bcrm\b/g, "CRM")} worden gerealiseerd die aansluit op de dagelijkse praktijk.`}
               </p>
             </div>
             <div className="rounded-2xl p-5 bg-[#f6f6f6] dark:bg-[#0c1015] border border-[#D3DCE1] dark:border-slate-800">
