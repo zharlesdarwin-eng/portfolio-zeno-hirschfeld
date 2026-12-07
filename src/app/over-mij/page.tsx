@@ -88,7 +88,7 @@ export default function OverMijPage() {
           Over Mij
         </h1>
         <p className="text-base sm:text-lg lg:text-xl text-[#3D3D3D] dark:text-slate-300 max-w-2xl mx-auto font-normal leading-relaxed">
-          Gedreven Frontend Developer en Designer met een passie voor intuïtieve interfaces, moderne webarchitectuur en doordacht visueel design.
+          Front-endontwikkelaar en UI/UX-designer uit Utrecht. Ik bouw snelle, overzichtelijke webapplicaties waar gebruikers niet over na hoeven te denken.
         </p>
       </div>
 
@@ -107,10 +107,10 @@ export default function OverMijPage() {
               </p>
             </div>
             <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
-              Ik heb vier jaar als front-endontwikkelaar bij PixelPerfect gewerkt, nadat ik daar eerst een eenjarig traineeship had afgerond. In die periode heb ik geleerd om vanaf scratch code op te bouwen, herbruikbare componenten en eigen libraries te creëren, en in teamverband te werken via Azure. Daarnaast bouwde ik UI-designs uit in Figma, schreef ik technische documentatie en gaf ik trainingen bij klanten over het gebruik van hun applicatie.
+              Ik heb vier jaar als front-endontwikkelaar bij PixelPerfect gewerkt, nadat ik daar eerst een eenjarig traineeship had afgerond. Daar leerde ik vanaf nul schone code opbouwen, herbruikbare componenten en eigen libraries maken, en samenwerken in teams via Azure. Ook werkte ik UI-designs uit in Figma, schreef ik documentatie en gaf ik trainingen bij klanten over hun eigen applicatie.
             </p>
             <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
-              De laatste twee jaar heb ik mezelf verder ontwikkeld in het bouwen van complete full-stack webapplicaties en slimme oplossingen met behulp van AI en verschillende taalmodellen. Zo combineer ik mijn sterke front-endfundament met moderne technologieën en AI-automatisering om snel schaalbare, responsieve en intuïtieve producten neer te zetten.
+              De afgelopen twee jaar heb ik me daarnaast verdiept in full-stack webapplicaties en AI-automatisering. Door mijn front-endbasis te combineren met Next.js, databases en verschillende AI-modellen zet ik nu in korte tijd werkende producten en MVP&apos;s neer.
             </p>
             <div className="flex flex-wrap gap-3 justify-center md:justify-start pt-2">
               <Badge variant="primary">
@@ -167,10 +167,10 @@ export default function OverMijPage() {
 
         <div className="text-center bg-gradient-to-r from-[#287094] to-[#23617F] dark:from-[#1b4e67] dark:to-[#16384a] rounded-2xl p-8 sm:p-12 text-white shadow-xl">
           <h3 className="text-2xl sm:text-3xl font-bold font-heading mb-3">
-            Samenwerken aan een volgend project?
+            Zin om samen iets moois te bouwen?
           </h3>
           <p className="text-slate-200 max-w-xl mx-auto mb-6 text-sm sm:text-base">
-            Ik ben altijd geïnteresseerd in nieuwe uitdagingen, innovatieve webprojecten en inspirerende samenwerkingen.
+            Zoek je iemand voor een nieuw webproject, een strakke interface of een snel werkend MVP? Stuur me gerust een berichtje.
           </p>
           <Link
             href="/contact"

@@ -28,7 +28,7 @@ export const projects: Project[] = [
     category: "Fullstack & AI Webapplicatie",
     image: "/images/projects/b2b-klantenportaal-showcase.png",
     description:
-      "Een modern B2B klantenportaal waarin zakelijke klanten realtime projectvoortgang, documenten, facturen en supportaanvragen beheren vanuit één centraal dashboard.",
+      "Een B2B-klantenportaal waarin zakelijke klanten direct de voortgang van hun project, documenten, facturen en supporttickets op één plek bijhouden.",
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "AI"],
     year: "2025",
     features: [
@@ -47,7 +47,7 @@ export const projects: Project[] = [
     category: "Fullstack & AI Webapplicatie",
     image: "/images/projects/ai-document-intake-showcase.png",
     description:
-      "Een geautomatiseerd intake- en documentverwerkingsplatform dat PDF's en formulieren uitleest, structureert met AI-modellen en direct doorzet naar workflows.",
+      "Een slim intake- en documentplatform dat geüploade PDF's en formulieren automatisch uitleest met AI, samenvat met bronvermelding en doorzet naar je workflow.",
     technologies: ["Next.js", "TypeScript", "Supabase", "Gemini", "Claude", "n8n"],
     year: "2025",
     features: [
@@ -66,7 +66,7 @@ export const projects: Project[] = [
     category: "Fullstack Webapplicatie",
     image: "/images/projects/multitenant-afspraak-showcase.png",
     description:
-      "Een multi-tenant plannings- en afsprakensysteem waarmee meerdere organisaties elk hun eigen boekingsomgeving, diensten, beschikbaarheid en klantcommunicatie beheren.",
+      "Een multi-tenant boekingssysteem waarmee bedrijven hun eigen afsprakenpagina, diensten, beschikbaarheid en klantcommunicatie zelf beheren.",
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL"],
     year: "2025",
     features: [

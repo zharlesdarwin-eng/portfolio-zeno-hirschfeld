@@ -37,7 +37,7 @@ export default function PortfolioAssistant() {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: "assistant",
-      text: "Hoi! Stel me gerust een vraag over Zeno's ervaring, tech stack of beschikbaarheid.",
+      text: "Hoi! Benieuwd naar mijn ervaring, tech stack of beschikbaarheid? Vraag maar raak.",
     },
   ]);
 
