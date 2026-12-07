@@ -262,7 +262,10 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
               </span>
               <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
                 {project.caseStudy?.approach ||
-                  `Opgebouwd met ${project.technologies.slice(0, 4).join(", ")} met focus op component-based development, responsiveness en onderhoudbare code.`}
+                  `Opgebouwd met ${project.technologies
+                    .slice(0, 4)
+                    .map((t) => (t === "Eigen SCSS libraries" ? "eigen SCSS libraries" : t))
+                    .join(", ")} met focus op component-based development, responsiveness en onderhoudbare code.`}
               </p>
             </div>
             <div className="rounded-2xl p-5 bg-[#f6f6f6] dark:bg-[#0c1015] border border-[#D3DCE1] dark:border-slate-800">
