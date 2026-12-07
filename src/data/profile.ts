@@ -4,7 +4,7 @@ export const timelineItems: TimelineItem[] = [
   {
     period: "2024 – Heden",
     title: "Zelfstandig Fullstack & AI Developer",
-    organization: "Zelfstandig / Eigen Projecten",
+    organization: "Zelfstandig / Eigen projecten",
     location: "Den Haag",
     description:
       "Voor mezelf bezig met het ontwikkelen van fullstack webapplicaties en andere AI-ontwikkelingen, zoals AI-automatisering. Mijn kennis uitgebreid door aan de slag te gaan met verschillende AI-modellen en IDE's.",

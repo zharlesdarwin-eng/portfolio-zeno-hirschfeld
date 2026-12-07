@@ -24,7 +24,7 @@ export const projects: Project[] = [
     badgeTop: "FULLSTACK & AI",
     badgeBottom: "B2B KLANTENPORTAAL",
     title: "B2B Klantenportaal",
-    client: "Eigen Project / B2B SaaS",
+    client: "Eigen project / B2B SaaS",
     category: "Fullstack & AI Webapplicatie",
     image: "/images/projects/b2b-klantenportaal-showcase.png",
     description:
@@ -43,7 +43,7 @@ export const projects: Project[] = [
     badgeTop: "AI & AUTOMATION",
     badgeBottom: "AI DOCUMENT INTAKE",
     title: "AI Document & Intake Platform",
-    client: "Eigen Project / AI Workflow",
+    client: "Eigen project / AI Workflow",
     category: "Fullstack & AI Webapplicatie",
     image: "/images/projects/ai-document-intake-showcase.png",
     description:
@@ -62,7 +62,7 @@ export const projects: Project[] = [
     badgeTop: "MULTI-TENANT SAAS",
     badgeBottom: "AFSPRAAK PLATFORM",
     title: "Multi-Tenant Afspraak & Planning Platform",
-    client: "Eigen Project / SaaS",
+    client: "Eigen project / SaaS",
     category: "Fullstack Webapplicatie",
     image: "/images/projects/multitenant-afspraak-showcase.png",
     description:
