@@ -12,7 +12,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { projects } from "@/data/projects";
-import { ArrowLeft, ArrowRight, CheckCircle2, Calendar, User, Tag, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Calendar, User, Tag, Sparkles, ExternalLink } from "lucide-react";
 import ProjectDetailImage from "@/components/ProjectDetailImage";
 
 /* ==========================================================================
