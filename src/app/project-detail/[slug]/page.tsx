@@ -269,6 +269,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                     .map((t) => {
                       const keepCase = /^(SVG|SCSS|CSS|JS|HTML|HTML5|CSS3|AI|UI|UX|C#|API|REST|SEO|JSON-LD|CMS|CRM|RBAC|B2B|SaaS|Next\.js|React|TypeScript|Tailwind|Figma|Umbraco|Leaflet|Chart\.js|Three\.js|Prisma|Supabase|Vercel|PostgreSQL|Gemini|Claude|n8n|Docker)/i.test(t);
                       if (t === "Eigen SCSS libraries") return "eigen SCSS libraries";
+                      if (t === "Vanilla JS") return "vanilla JS";
                       return keepCase ? t : t.toLowerCase();
                     })
                     .join(", ")} met focus op component-based development, responsiveness en onderhoudbare code.`}
