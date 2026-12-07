@@ -110,7 +110,7 @@ export const projects: Project[] = [
     image: "/images/projects/inkhustlers-showcase.png",
     description:
       "Een strakke, donkere website en interactief portfolio voor Ink Hustler Tattoos in Utrecht (gevestigd in een voormalige gevangeniscel op het Wolvenplein), met ruim 228 werken verdeeld over tattoos, schilderijen en studio-beelden.",
-    technologies: ["React + Vite", "TypeScript", "CSS", "Responsive Design", "JSON-LD SEO", "Vercel"],
+    technologies: ["React + Vite", "TypeScript", "SCSS", "Responsive Design", "JSON-LD SEO", "Vercel"],
     year: "2026",
     link: "https://inkhustlertattoos.vercel.app/",
     features: [
@@ -123,7 +123,7 @@ export const projects: Project[] = [
       challenge:
         "Voor Ink Hustler Tattoos in Utrecht was er een website nodig die de rauwe, artistieke sfeer van de studio in de voormalige gevangenis op het Wolvenplein overbrengt en tegelijkertijd honderden werken overzichtelijk presenteert.",
       approach:
-        "Gebouwd als snelle Single-Page Application met React + Vite, custom CSS-architectuur, self-hosted fonts en geoptimaliseerde WebP-afbeeldingen, ondersteund door lokale SEO-structured data.",
+        "Gebouwd als snelle Single-Page Application met React + Vite, custom SCSS-architectuur, self-hosted fonts en geoptimaliseerde WebP-afbeeldingen, ondersteund door lokale SEO-structured data.",
       result:
         "Een snelle, herkenbare online etalage waar bezoekers moeiteloos door 228 werken filteren en direct contact opnemen via WhatsApp of het contactformulier."
     }
@@ -176,7 +176,7 @@ export const projects: Project[] = [
     image: "/images/projects/vanbavel-showcase.png",
     description:
       "Een hoogwaardige interactieve klikbare demo voor een modern advocatenkantoor, ontworpen om de juridische diensten en expertise helder en professioneel te presenteren.",
-    technologies: ["Interactive Prototyping", "UI/UX Design", "Figma", "HTML5/CSS3"],
+    technologies: ["Interactive Prototyping", "UI/UX Design", "Figma", "HTML5/SCSS"],
     year: "2022",
     features: [
       "Modern en betrouwbaar typografisch ontwerpsysteem",
@@ -233,7 +233,7 @@ export const projects: Project[] = [
     image: "/images/projects/an-svg-showcase.png",
     description:
       "Op maat gemaakte vector illustraties en interactieve infographics om complexe verhuur- en beheerprocessen in één oogopslag inzichtelijk te maken.",
-    technologies: ["SVG", "CSS Animations", "Vector Design", "Responsive Layouts"],
+    technologies: ["SVG", "SCSS Animations", "Vector Design", "Responsive Layouts"],
     year: "2022",
     features: [
       "Kwalitatief schaalbare illustraties voor alle schermresoluties",
@@ -252,7 +252,7 @@ export const projects: Project[] = [
     image: "/images/projects/IntuneBO-showcase.png",
     description:
       "Een modulaire HTML en (S)CSS componentenbibliotheek voor de Intune backoffice, met herbruikbare formulieren, datatabellen en statusindicatoren.",
-    technologies: ["SCSS / SASS", "Modular CSS", "HTML5 Semantics", "UI Components"],
+    technologies: ["SCSS / SASS", "Modular SCSS", "HTML5 Semantics", "UI Components"],
     year: "2021",
     features: [
       "Strikte semantische HTML-structuur met hoge toegankelijkheid",
@@ -271,7 +271,7 @@ export const projects: Project[] = [
     image: "/images/projects/viaplaza-showcase.png",
     description:
       "Een klikbare demonstratie van het Viaplaza marktplaatsconcept, met interactieve productfiltering, winkelmandflow en verkopersdashboards.",
-    technologies: ["Interactive UI", "CSS Grid", "JavaScript", "User Journey Design"],
+    technologies: ["Interactive UI", "SCSS", "JavaScript", "User Journey Design"],
     year: "2021",
     features: [
       "Dynamische productcatalogus met multi-tag filtering",
