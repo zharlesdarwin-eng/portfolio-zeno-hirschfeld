@@ -21,7 +21,7 @@ import { Project } from "@/types/project";
 export const projects: Project[] = [
   {
     slug: "b2b-klantenportaal",
-    badgeTop: "FULLSTACK & AI",
+    badgeTop: "",
     badgeBottom: "B2B KLANTENPORTAAL",
     title: "B2B Klantenportaal",
     client: "Eigen project / B2B SaaS",
@@ -40,8 +40,8 @@ export const projects: Project[] = [
   },
   {
     slug: "ai-document-intake",
-    badgeTop: "AI & AUTOMATION",
-    badgeBottom: "AI DOCUMENT INTAKE",
+    badgeTop: "",
+    badgeBottom: "DOCUMENT & INTAKE PLATFORM",
     title: "Document & Intake Platform",
     client: "Eigen project / AI Workflow",
     category: "Fullstack & AI Webapplicatie",
