@@ -19,7 +19,6 @@ import {
   Palette,
 } from "lucide-react";
 import SkillBars from "@/components/SkillBars";
-import PrintCvButton from "@/components/PrintCvButton";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Timeline } from "@/components/features/Timeline";
@@ -125,7 +124,6 @@ export default function OverMijPage() {
               <Badge variant="neutral">
                 <Briefcase className="w-3.5 h-3.5" /> Utrecht
               </Badge>
-              <PrintCvButton />
             </div>
           </div>
         </Card>

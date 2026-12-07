@@ -70,7 +70,7 @@ export function Timeline({ items }: TimelineProps) {
         className="absolute left-0 sm:left-1/2 top-2 bottom-2 w-0.5 sm:-translate-x-1/2 bg-gradient-to-b from-[#287094] via-[#8BA0A0] to-[#D3DCE1] dark:from-cyan-500 dark:via-cyan-700 dark:to-slate-800"
       />
 
-      <div className="space-y-10 sm:space-y-12">
+      <div className="space-y-10 sm:space-y-0">
         {items.map((item, idx) => {
           const isLeft = idx % 2 === 0;
           const isEducation = item.type === "opleiding";
@@ -78,7 +78,9 @@ export function Timeline({ items }: TimelineProps) {
           return (
             <div
               key={`${item.period}-${item.title}`}
-              className="relative flex flex-col sm:flex-row items-start group"
+              className={`relative flex flex-col sm:flex-row items-start group ${
+                idx > 0 ? "sm:-mt-16" : ""
+              }`}
             >
               <div
                 className={`absolute -left-4 sm:left-1/2 sm:-translate-x-1/2 top-5 w-8 h-8 rounded-full text-white flex items-center justify-center shadow-md border-4 border-white dark:border-[#0c1015] z-10 transition-transform duration-200 group-hover:scale-110 ${

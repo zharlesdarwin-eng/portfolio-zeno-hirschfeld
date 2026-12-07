@@ -48,7 +48,7 @@ export default function SkillBars({ skills }: SkillBarsProps) {
           observer.disconnect();
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.05 }
     );
 
     if (containerRef.current) {
@@ -71,30 +71,29 @@ export default function SkillBars({ skills }: SkillBarsProps) {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
-        {skills.map((skill, index) => (
-          <div key={index} className="space-y-2">
-            <div className="flex justify-between items-center text-sm">
-              <span className="font-bold text-[#3D3D3D] dark:text-slate-200">{skill.name}</span>
-              <span className="text-xs font-semibold text-slate-400 dark:text-slate-500">
-                Niveau {skill.level}/5
-              </span>
-            </div>
+        {skills.map((skill, index) => {
+          const ratioWidth = Math.min(100, Math.max(0, (skill.level / 5) * 100));
+          return (
+            <div key={skill.name} className="space-y-2">
+              <div className="flex justify-between items-center text-sm">
+                <span className="font-bold text-[#3D3D3D] dark:text-slate-200">{skill.name}</span>
+                <span className="text-xs font-semibold text-slate-400 dark:text-slate-500">
+                  Niveau {skill.level}/5
+                </span>
+              </div>
 
-            {/*
-              Voortgangsbalk met getrapte vertraging:
-              - `transitionDelay: index * 80ms`: Laat elke balk opeenvolgend animeren.
-            */}
-            <div className="w-full h-3.5 bg-[#D3DCE1]/60 dark:bg-slate-800 rounded-full overflow-hidden">
-              <div
-                className={`h-full rounded-full transition-all duration-1000 ease-out ${skill.class}`}
-                style={{
-                  width: isVisible ? `${skill.percentage}%` : "0%",
-                  transitionDelay: `${index * 80}ms`,
-                }}
-              />
+              <div className="w-full h-3.5 bg-[#D3DCE1]/60 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div
+                  className="h-full rounded-full transition-all duration-1000 ease-out bg-[#287094] dark:bg-cyan-500"
+                  style={{
+                    width: isVisible ? `${ratioWidth}%` : "0%",
+                    transitionDelay: `${index * 80}ms`,
+                  }}
+                />
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
