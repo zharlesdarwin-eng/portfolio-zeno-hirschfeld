@@ -195,7 +195,7 @@ export const projects: Project[] = [
     image: "/images/projects/jrproductions-showcase.png",
     description:
       "Een dynamische website met een op maat ingericht CMS voor mediaproductiebedrijf JR Productions, waarin videoprojecten en showreels centraal staan.",
-    technologies: ["Headless CMS", "Video Integration", "Tailwind CSS", "JavaScript"],
+    technologies: ["Wordpress", "Elementor", "Video Integration"],
     year: "2022",
     features: [
       "Geïntegreerde videospelers met vloeiende preview-animaties",
