@@ -25,7 +25,7 @@ export const timelineItems: TimelineItem[] = [
     ],
   },
   {
-    period: "mrt. 2020 – mrt. 2024",
+    period: "2020 – 2024",
     title: "Front-endontwikkelaar",
     organization: "PixelPerfect · Parttime",
     location: "Den Haag",
@@ -54,7 +54,7 @@ export const timelineItems: TimelineItem[] = [
     type: "opleiding",
   },
   {
-    period: "jan. 2013 – aug. 2016",
+    period: "2013 – 2016",
     title: "Freelance — Zelfstandig Eigenaar",
     organization: "Infinity Marketing",
     location: "Nederland",
@@ -71,7 +71,7 @@ export const timelineItems: TimelineItem[] = [
     ],
   },
   {
-    period: "okt. 2012 – aug. 2015",
+    period: "2012 – 2015",
     title: "Restaurantmanager",
     organization: "Natuurlijk015",
     location: "Zuid-Holland, Nederland",
