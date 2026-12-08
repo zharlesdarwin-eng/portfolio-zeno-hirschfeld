@@ -106,10 +106,10 @@ export default function OverMijPage() {
               </p>
             </div>
             <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
-              Na het afronden van een eenjarig traineeship heb ik vier jaar als front-endontwikkelaar bij PixelPerfect gewerkt. In die periode leerde ik vanaf scratch schone code op te bouwen en herbruikbare componenten en eigen componentenlibraries te ontwikkelen binnen een multidisciplinair team met Azure DevOps. Mijn rol reikte verder dan alleen code: ik bracht klantwensen in kaart met wireframes in Balsamiq, werkte deze uit tot complete UI-designs in Figma en verzorgde de nazorg met technische documentatie en gebruikerstrainingen op locatie.
+              Na het afronden van een eenjarig traineeship heb ik vier jaar als front-endontwikkelaar bij PixelPerfect gewerkt. In die periode leerde ik vanaf scratch schone code op te bouwen, herbruikbare componenten te maken en eigen libraries te ontwikkelen binnen een multidisciplinair team met Azure DevOps. Mijn rol reikte verder dan alleen code: ik bracht klantwensen in kaart met wireframes in Balsamiq, werkte deze uit tot complete UI-designs in Figma en verzorgde de nazorg met technische documentatie en gebruikerstrainingen op locatie.
             </p>
             <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
-              De afgelopen twee jaar heb ik mijzelf verbreed naar full-stack webontwikkeling en agentische AI. Door moderne frameworks te combineren met AI-workflows, agents en verschillende taalmodellen bouw ik vandaag de dag complete, datagedreven applicaties en geautomatiseerde processen. Daarbij combineer ik mijn oog voor UI/UX met een strakke architectuur en gecontroleerde codekwaliteit om snel betrouwbare, intuïtieve webapplicaties op te leveren.
+              De afgelopen twee jaar heb ik me verbreed naar full-stack webontwikkeling en agentische AI. Door moderne frameworks te combineren met AI-workflows, agents en verschillende taalmodellen bouw ik vandaag de dag complete, datagedreven applicaties en geautomatiseerde processen. Daarbij combineer ik mijn oog voor UI/UX met een strakke architectuur en gecontroleerde codekwaliteit om snel betrouwbare, intuïtieve webapplicaties op te leveren.
             </p>
             <div className="flex flex-wrap gap-3 justify-center md:justify-start pt-2">
               <Badge variant="primary">
