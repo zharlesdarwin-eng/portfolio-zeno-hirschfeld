@@ -259,7 +259,15 @@ export const projects: Project[] = [
       "Modulaire SCSS-architectuur met duidelijke variabelen en mixins",
       "Consistente interactieve elementen (modals, dropdowns, inputs)",
       "Cross-browser geteste weergave op alle moderne platforms"
-    ]
+    ],
+    caseStudy: {
+      challenge:
+        "Voor Intune Backoffice moest een overzichtelijke en gebruiksvriendelijke frontend architectuur worden gerealiseerd die aansluit op de dagelijkse praktijk.",
+      approach:
+        "Opgebouwd met SCSS / SASS, JQuery, HTML5 Semantics met focus op component-based development, responsiveness en onderhoudbare code.",
+      result:
+        "Een schaalbare en intuïtieve oplossing waarmee Intune Backoffice sneller en consistenter kan werken op zowel desktop als mobiel."
+    }
   },
   {
     slug: "viaplaza",
