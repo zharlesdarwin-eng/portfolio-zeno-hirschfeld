@@ -286,6 +286,14 @@ export const projects: Project[] = [
       "Gestroomlijnde checkout simulatie",
       "Profielpagina's voor aangesloten handelaren",
       "Aantrekkelijk minimalistisch design met sterke focus op producten"
-    ]
+    ],
+    caseStudy: {
+      challenge:
+        "Voor Viaplaza moest een overzichtelijke en gebruiksvriendelijke platform concept worden gerealiseerd die aansluit op de dagelijkse praktijk.",
+      approach:
+        "Opgebouwd met interactive UI, SCSS, Javascript, user journey design met focus op component-based development, responsiveness en onderhoudbare code.",
+      result:
+        "Een schaalbare en intuïtieve oplossing waarmee Viaplaza sneller en consistenter kan werken op zowel desktop als mobiel."
+    }
   }
 ];
