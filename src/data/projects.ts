@@ -87,6 +87,7 @@ export const projects: Project[] = [
       "Een multi-tenant boekingssysteem waarmee bedrijven hun eigen afsprakenpagina, diensten, beschikbaarheid en klantcommunicatie zelf beheren.",
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL"],
     year: "2026",
+    githubUrl: "https://github.com/zharlesdarwin-eng/werkbon-boeking",
     features: [
       "Strikt gescheiden multi-tenant data-architectuur per organisatie",
       "Interactieve kalender en realtime beschikbaarheidsberekening",
