@@ -140,6 +140,7 @@ export const projects: Project[] = [
       "Een op maat gemaakt portaal voor verhuurders van A&N Vastgoed, waarmee pandeigenaren realtime inzicht hebben in verhuurstatussen, documenten en financiële overzichten.",
     technologies: ["Eigen SCSS libraries", "Vanilla JS", "jQuery", "Leaflet", "Chart.js", "C#", "Umbraco"],
     year: "2023",
+    githubUrl: "https://github.com/zharlesdarwin-eng/anvastgoed-clickabledemo",
     features: [
       "Inzage in huurovereenkomsten en status van panden",
       "Upload en digitaal accorderen van documenten",
@@ -159,6 +160,7 @@ export const projects: Project[] = [
       "Een geavanceerd intern beheersysteem voor het beheren van vastgoedportefeuilles, huurdersdossiers, automatische facturatie en communicatiestromen.",
     technologies: ["Eigen SCSS libraries", "Vanilla JS", "jQuery", "Chart.js", "Leaflet", "C#", "Umbraco"],
     year: "2023",
+    githubUrl: "https://github.com/zharlesdarwin-eng/anvastgoed-clickabledemo",
     features: [
       "Centraal beheer van duizenden vastgoedobjecten",
       "Geautomatiseerde huurfacturatie en betalingsherinneringen",
@@ -216,6 +218,7 @@ export const projects: Project[] = [
       "Klikbaar prototype van de vernieuwde publieke website van A&N Vastgoed, gericht op een soepele zoek- en vindervaring voor woningzoekenden.",
     technologies: ["Eigen SCSS libraries", "Vanilla JS", "jQuery", "Leaflet", "Three.js", "C#", "Umbraco"],
     year: "2022",
+    githubUrl: "https://github.com/zharlesdarwin-eng/anvastgoed-clickabledemo",
     features: [
       "Interactieve woningzoekmachine met directe filters",
       "Duidelijke call-to-actions voor bezichtigingsaanvragen",
@@ -235,6 +238,7 @@ export const projects: Project[] = [
       "Op maat gemaakte vector illustraties en interactieve infographics om complexe verhuur- en beheerprocessen in één oogopslag inzichtelijk te maken.",
     technologies: ["SVG", "SCSS Animations", "Vector Design", "Responsive Layouts"],
     year: "2022",
+    githubUrl: "https://github.com/zharlesdarwin-eng/anvastgoed-clickabledemo",
     features: [
       "Kwalitatief schaalbare illustraties voor alle schermresoluties",
       "Interactieve hover-states met contextuele toelichtingen",

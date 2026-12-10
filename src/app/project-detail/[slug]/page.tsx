@@ -175,17 +175,30 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
               <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
                 {project.description}
               </p>
-              {project.link && (
-                <div className="pt-2">
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#287094] hover:bg-[#23617F] dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white dark:text-slate-950 text-sm font-bold transition-all shadow-sm active:scale-95"
-                  >
-                    <span>Bekijk live website</span>
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
+              {(project.link || project.githubUrl) && (
+                <div className="pt-2 flex flex-wrap gap-3">
+                  {project.link && (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#287094] hover:bg-[#23617F] dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white dark:text-slate-950 text-sm font-bold transition-all shadow-sm active:scale-95"
+                    >
+                      <span>Bekijk live website</span>
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
+                  )}
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[#3D3D3D] dark:text-slate-100 border border-[#D3DCE1] dark:border-slate-700 text-sm font-bold transition-all shadow-sm active:scale-95"
+                    >
+                      <span>Bekijk GitHub repository</span>
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
+                  )}
                 </div>
               )}
             </div>

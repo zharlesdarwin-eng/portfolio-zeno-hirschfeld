@@ -77,6 +77,11 @@ export interface Project {
   link?: string;
 
   /**
+   * Optionele URL naar de GitHub repository van het project.
+   */
+  githubUrl?: string;
+
+  /**
    * Optionele case study structuur voor verdieping op de projectdetailpagina.
    */
   caseStudy?: {
