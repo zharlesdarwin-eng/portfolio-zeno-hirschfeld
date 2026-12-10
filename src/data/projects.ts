@@ -113,6 +113,7 @@ export const projects: Project[] = [
     technologies: ["React + Vite", "TypeScript", "SCSS", "Responsive Design", "JSON-LD SEO", "Vercel"],
     year: "2026",
     link: "https://inkhustlertattoos.vercel.app/",
+    githubUrl: "https://github.com/zharlesdarwin-eng/ink-hustler-showcase",
     features: [
       "Interactieve portfoliopagina met categoriefilters voor 228 werken (Tattoos, Schilderijen, Studio, Gebouw, Drone)",
       "Editorial vormgeving met self-hosted typografie (Barlow Condensed, DM Sans, IBM Plex Mono)",
