@@ -31,6 +31,7 @@ export const projects: Project[] = [
       "Een B2B-klantenportaal waarin zakelijke klanten direct de voortgang van hun project, documenten, facturen en supporttickets op één plek bijhouden.",
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "AI"],
     year: "2026",
+    githubUrl: "https://github.com/zharlesdarwin-eng/clientpulse-portal",
     features: [
       "Rolgebaseerde toegang (RBAC) voor beheerders en zakelijke klantaccounts",
       "Realtime statusoverzicht van lopende opdrachten, tickets en documenten",
