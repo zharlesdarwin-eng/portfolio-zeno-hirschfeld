@@ -285,6 +285,7 @@ export const projects: Project[] = [
       "Een klikbare demonstratie van het Viaplaza marktplaatsconcept, met interactieve productfiltering, winkelmandflow en verkopersdashboards.",
     technologies: ["Interactive UI", "SCSS", "JavaScript", "User Journey Design"],
     year: "2021",
+    githubUrl: "https://github.com/zharlesdarwin-eng/viaplaza",
     features: [
       "Dynamische productcatalogus met multi-tag filtering",
       "Gestroomlijnde checkout simulatie",
