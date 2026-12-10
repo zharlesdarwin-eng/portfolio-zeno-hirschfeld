@@ -59,6 +59,7 @@ export const projects: Project[] = [
       "Een slim intake- en documentplatform dat geüploade PDF's en formulieren automatisch uitleest met AI, samenvat met bronvermelding en doorzet naar je workflow.",
     technologies: ["Next.js", "TypeScript", "Supabase", "Gemini", "Claude", "n8n"],
     year: "2026",
+    githubUrl: "https://github.com/zharlesdarwin-eng/docubrief-ai",
     features: [
       "Automatische extractie en samenvatting van geüploade documenten via AI",
       "Gestructureerde intake-flow met directe validatie en datakoppeling",
