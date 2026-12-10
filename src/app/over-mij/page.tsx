@@ -8,6 +8,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import {
   Code,
@@ -15,7 +16,6 @@ import {
   Layers,
   CheckCircle,
   ExternalLink,
-  Laptop,
   Palette,
 } from "lucide-react";
 import SkillBars from "@/components/SkillBars";
@@ -93,8 +93,15 @@ export default function OverMijPage() {
 
       <div className="w-full max-w-5xl space-y-12 sm:space-y-16 mb-20">
         <Card className="p-8 sm:p-10 flex flex-col md:flex-row gap-8 items-center md:items-start">
-          <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl bg-[#287094]/10 dark:bg-cyan-500/10 border-2 border-[#287094] dark:border-cyan-500 flex items-center justify-center flex-shrink-0 text-[#287094] dark:text-cyan-400">
-            <Laptop className="w-16 h-16" />
+          <div className="relative w-32 h-32 sm:w-40 sm:h-40 rounded-2xl overflow-hidden border-2 border-[#287094] dark:border-cyan-500 shadow-md flex-shrink-0 bg-slate-100 dark:bg-slate-800">
+            <Image
+              src="/images/zeno-profile.jpg"
+              alt="Zeno Hirschfeld"
+              fill
+              sizes="(max-width: 640px) 128px, 160px"
+              className="object-cover object-top"
+              priority
+            />
           </div>
           <div className="flex-1 text-center md:text-left space-y-4">
             <div>
